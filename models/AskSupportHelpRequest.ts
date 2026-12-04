@@ -18,7 +18,7 @@ import { HttpFile } from '../http/http';
 */
 export class AskSupportHelpRequest {
     /**
-    * What you want to know, in a sentence or two. For a follow-up question, include what was asked and answered before that matters to it: each request is answered by itself.
+    * What you want to know, in a sentence or two. For a follow-up, send the questions and answers so far as `conversation`.
     */
     'question': string;
     /**

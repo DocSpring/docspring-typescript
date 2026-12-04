@@ -1,18 +1,22 @@
+export * from '../models/AddPageNumbersRequest';
 export * from '../models/AddTemplateFieldsRequest';
 export * from '../models/AiFieldNamingLanguage';
 export * from '../models/AskSupportHelpRequest';
 export * from '../models/AuthenticationCheck';
 export * from '../models/BarcodeSymbology';
+export * from '../models/Base64JobSource';
 export * from '../models/CheckCharacter';
 export * from '../models/CombinedFieldType';
 export * from '../models/CombinedPdf';
 export * from '../models/CombinedPdfFiles';
+export * from '../models/CombinedPdfJobSource';
 export * from '../models/CombinedPdfList';
 export * from '../models/CombinedPdfSource';
 export * from '../models/CombinedPdfSourceInput';
 export * from '../models/CombinedPdfSourcePdf';
 export * from '../models/CombinedPdfSourceType';
 export * from '../models/CombinedPdfState';
+export * from '../models/CompressPdfRequest';
 export * from '../models/CopyTemplateRequest';
 export * from '../models/CreateAccountEmailActionRequest';
 export * from '../models/CreateCombinedPdfRequest';
@@ -28,8 +32,10 @@ export * from '../models/CreateTemplatePreviewRequest';
 export * from '../models/CreateTemplateRequest';
 export * from '../models/CreateWebhookRequest';
 export * from '../models/CustomFile';
+export * from '../models/CustomFileJobSource';
 export * from '../models/CustomFileList';
 export * from '../models/CustomFileSourcePdf';
+export * from '../models/DecryptPdfRequest';
 export * from '../models/DnsRecordType';
 export * from '../models/EmailAction';
 export * from '../models/EmailActionConditions';
@@ -47,11 +53,13 @@ export * from '../models/EmailDomainDnsRecordPurpose';
 export * from '../models/EmailDomainList';
 export * from '../models/EmailDomainRecordState';
 export * from '../models/EmailDomainState';
+export * from '../models/EncryptPdfRequest';
 export * from '../models/ErrorCode';
 export * from '../models/ErrorDetail';
 export * from '../models/ErrorInfo';
 export * from '../models/ErrorResponse';
 export * from '../models/ExpirationInterval';
+export * from '../models/ExtractPagesRequest';
 export * from '../models/Field';
 export * from '../models/FieldComparisonCondition';
 export * from '../models/FieldComparisonOperator';
@@ -74,16 +82,35 @@ export * from '../models/FieldSetupLogic';
 export * from '../models/FieldSetupNaming';
 export * from '../models/FieldSetupSource';
 export * from '../models/FieldType';
+export * from '../models/FlattenPdfRequest';
 export * from '../models/Folder';
 export * from '../models/FolderList';
 export * from '../models/GenerateFilesFormat';
 export * from '../models/GenerateSubmissionFilesRequest';
 export * from '../models/GeneratedFile';
 export * from '../models/GeneratedFileState';
+export * from '../models/HTMLToPdfRequest';
 export * from '../models/HtmlEngineOptions';
 export * from '../models/HtmlEngineOptionsInput';
+export * from '../models/ImageFormat';
 export * from '../models/ImageGravity';
 export * from '../models/ImageScaleType';
+export * from '../models/ImagesToPdfRequest';
+export * from '../models/Job';
+export * from '../models/JobFile';
+export * from '../models/JobFileJobSource';
+export * from '../models/JobHtmlEngine';
+export * from '../models/JobList';
+export * from '../models/JobOperation';
+export * from '../models/JobOperationFilter';
+export * from '../models/JobOptions';
+export * from '../models/JobPageMargin';
+export * from '../models/JobPageSize';
+export * from '../models/JobSource';
+export * from '../models/JobSourceInput';
+export * from '../models/JobSourceType';
+export * from '../models/JobState';
+export * from '../models/MarkdownToPdfRequest';
 export * from '../models/ModelCodeLanguage';
 export * from '../models/MoveFolderRequest';
 export * from '../models/MoveTemplateRequest';
@@ -91,9 +118,15 @@ export * from '../models/NumberConditionType';
 export * from '../models/NumberPart';
 export * from '../models/OpenSupportTicketRequest';
 export * from '../models/OutputFormat';
+export * from '../models/PDFToImagesRequest';
+export * from '../models/PDFToTextRequest';
 export * from '../models/PageFormat';
 export * from '../models/PageImage';
 export * from '../models/PageImages';
+export * from '../models/PageNumberPosition';
+export * from '../models/PageSize';
+export * from '../models/PdfPermissions';
+export * from '../models/PdfPermissionsInput';
 export * from '../models/PredefinedField';
 export * from '../models/PredefinedFieldInput';
 export * from '../models/PublishTemplateVersionRequest';
@@ -102,6 +135,7 @@ export * from '../models/RenameFolderRequest';
 export * from '../models/ReorderTemplateFieldsRequest';
 export * from '../models/ReplyToSupportTicketRequest';
 export * from '../models/RestoreTemplateVersionRequest';
+export * from '../models/RotatePagesRequest';
 export * from '../models/SendAccountEmailActionTestEmailRequest';
 export * from '../models/SendSupportFeedbackRequest';
 export * from '../models/ShapeType';
@@ -119,6 +153,7 @@ export * from '../models/SignatureRequestState';
 export * from '../models/SignatureRequestToken';
 export * from '../models/SignatureRequestTokenType';
 export * from '../models/SigningOrder';
+export * from '../models/SplitPdfRequest';
 export * from '../models/StringConditionType';
 export * from '../models/Submission';
 export * from '../models/SubmissionAction';
@@ -128,6 +163,7 @@ export * from '../models/SubmissionBatch';
 export * from '../models/SubmissionBatchState';
 export * from '../models/SubmissionFiles';
 export * from '../models/SubmissionInput';
+export * from '../models/SubmissionJobSource';
 export * from '../models/SubmissionList';
 export * from '../models/SubmissionSource';
 export * from '../models/SubmissionSourcePdf';
@@ -159,6 +195,8 @@ export * from '../models/SupportTicketWatch';
 export * from '../models/Template';
 export * from '../models/TemplateActor';
 export * from '../models/TemplateActorType';
+export * from '../models/TemplateBlankPage';
+export * from '../models/TemplateBlankPageInput';
 export * from '../models/TemplateDefaults';
 export * from '../models/TemplateDefaultsInput';
 export * from '../models/TemplateDiff';
@@ -181,12 +219,15 @@ export * from '../models/TemplateFields';
 export * from '../models/TemplateFormMode';
 export * from '../models/TemplateFormSection';
 export * from '../models/TemplateFormSectionInput';
+export * from '../models/TemplateHTMLEngine';
 export * from '../models/TemplateModelCode';
 export * from '../models/TemplatePageAiError';
 export * from '../models/TemplatePageAiNamingStatus';
 export * from '../models/TemplatePageFieldsStatus';
 export * from '../models/TemplatePageImageStatus';
 export * from '../models/TemplatePageImages';
+export * from '../models/TemplatePageList';
+export * from '../models/TemplatePageListInput';
 export * from '../models/TemplatePageProcessingStatus';
 export * from '../models/TemplatePreview';
 export * from '../models/TemplatePreviewState';
@@ -210,30 +251,38 @@ export * from '../models/UpdateTemplateDocumentRequest';
 export * from '../models/UpdateTemplateFieldsRequest';
 export * from '../models/UpdateTemplateRequest';
 export * from '../models/UpdateWebhookRequest';
+export * from '../models/UploadJobSource';
 export * from '../models/UploadMethod';
 export * from '../models/UploadPresign';
+export * from '../models/UrlJobSource';
 export * from '../models/UrlSourcePdf';
 export * from '../models/ValidateSubmissionRequest';
+export * from '../models/WatermarkLayer';
+export * from '../models/WatermarkPdfRequest';
 export * from '../models/Webhook';
 export * from '../models/WebhookEventType';
 export * from '../models/WebhookList';
 export * from '../models/WebhookMode';
 
+import { AddPageNumbersRequest         } from '../models/AddPageNumbersRequest';
 import { AddTemplateFieldsRequest } from '../models/AddTemplateFieldsRequest';
 import { AiFieldNamingLanguage } from '../models/AiFieldNamingLanguage';
 import { AskSupportHelpRequest } from '../models/AskSupportHelpRequest';
 import { AuthenticationCheck } from '../models/AuthenticationCheck';
 import { BarcodeSymbology } from '../models/BarcodeSymbology';
+import { Base64JobSource } from '../models/Base64JobSource';
 import { CheckCharacter } from '../models/CheckCharacter';
 import { CombinedFieldType } from '../models/CombinedFieldType';
 import { CombinedPdf               } from '../models/CombinedPdf';
 import { CombinedPdfFiles } from '../models/CombinedPdfFiles';
+import { CombinedPdfJobSource } from '../models/CombinedPdfJobSource';
 import { CombinedPdfList } from '../models/CombinedPdfList';
 import { CombinedPdfSource      } from '../models/CombinedPdfSource';
 import { CombinedPdfSourceInputClass } from '../models/CombinedPdfSourceInput';
 import { CombinedPdfSourcePdf } from '../models/CombinedPdfSourcePdf';
 import { CombinedPdfSourceType } from '../models/CombinedPdfSourceType';
 import { CombinedPdfState } from '../models/CombinedPdfState';
+import { CompressPdfRequest } from '../models/CompressPdfRequest';
 import { CopyTemplateRequest } from '../models/CopyTemplateRequest';
 import { CreateAccountEmailActionRequest                    } from '../models/CreateAccountEmailActionRequest';
 import { CreateCombinedPdfRequest } from '../models/CreateCombinedPdfRequest';
@@ -246,11 +295,13 @@ import { CreateSignatureRequestTokenRequest  } from '../models/CreateSignatureRe
 import { CreateSubmissionBatchRequest } from '../models/CreateSubmissionBatchRequest';
 import { CreateSubmissionRequest                     } from '../models/CreateSubmissionRequest';
 import { CreateTemplatePreviewRequest } from '../models/CreateTemplatePreviewRequest';
-import { CreateTemplateRequest                                                                } from '../models/CreateTemplateRequest';
+import { CreateTemplateRequest                                                                  } from '../models/CreateTemplateRequest';
 import { CreateWebhookRequest            } from '../models/CreateWebhookRequest';
 import { CustomFile } from '../models/CustomFile';
+import { CustomFileJobSource } from '../models/CustomFileJobSource';
 import { CustomFileList } from '../models/CustomFileList';
 import { CustomFileSourcePdf } from '../models/CustomFileSourcePdf';
+import { DecryptPdfRequest } from '../models/DecryptPdfRequest';
 import { DnsRecordType } from '../models/DnsRecordType';
 import { EmailAction                               } from '../models/EmailAction';
 import { EmailActionConditions   } from '../models/EmailActionConditions';
@@ -268,11 +319,13 @@ import { EmailDomainDnsRecordPurpose } from '../models/EmailDomainDnsRecordPurpo
 import { EmailDomainList } from '../models/EmailDomainList';
 import { EmailDomainRecordState } from '../models/EmailDomainRecordState';
 import { EmailDomainState } from '../models/EmailDomainState';
+import { EncryptPdfRequest } from '../models/EncryptPdfRequest';
 import { ErrorCode } from '../models/ErrorCode';
 import { ErrorDetail } from '../models/ErrorDetail';
-import { ErrorInfo               } from '../models/ErrorInfo';
+import { ErrorInfo                } from '../models/ErrorInfo';
 import { ErrorResponse } from '../models/ErrorResponse';
 import { ExpirationInterval } from '../models/ExpirationInterval';
+import { ExtractPagesRequest } from '../models/ExtractPagesRequest';
 import { Field                                                                                                   } from '../models/Field';
 import { FieldComparisonCondition    } from '../models/FieldComparisonCondition';
 import { FieldComparisonOperator } from '../models/FieldComparisonOperator';
@@ -295,16 +348,35 @@ import { FieldSetupLogic } from '../models/FieldSetupLogic';
 import { FieldSetupNaming } from '../models/FieldSetupNaming';
 import { FieldSetupSource } from '../models/FieldSetupSource';
 import { FieldType } from '../models/FieldType';
+import { FlattenPdfRequest } from '../models/FlattenPdfRequest';
 import { Folder } from '../models/Folder';
 import { FolderList } from '../models/FolderList';
 import { GenerateFilesFormat } from '../models/GenerateFilesFormat';
 import { GenerateSubmissionFilesRequest } from '../models/GenerateSubmissionFilesRequest';
 import { GeneratedFile         } from '../models/GeneratedFile';
 import { GeneratedFileState } from '../models/GeneratedFileState';
+import { HTMLToPdfRequest               } from '../models/HTMLToPdfRequest';
 import { HtmlEngineOptions           } from '../models/HtmlEngineOptions';
 import { HtmlEngineOptionsInput           } from '../models/HtmlEngineOptionsInput';
+import { ImageFormat } from '../models/ImageFormat';
 import { ImageGravity } from '../models/ImageGravity';
 import { ImageScaleType } from '../models/ImageScaleType';
+import { ImagesToPdfRequest     } from '../models/ImagesToPdfRequest';
+import { Job               } from '../models/Job';
+import { JobFile } from '../models/JobFile';
+import { JobFileJobSource } from '../models/JobFileJobSource';
+import { JobHtmlEngine } from '../models/JobHtmlEngine';
+import { JobList } from '../models/JobList';
+import { JobOperation } from '../models/JobOperation';
+import { JobOperationFilter } from '../models/JobOperationFilter';
+import { JobOptions } from '../models/JobOptions';
+import { JobPageMargin } from '../models/JobPageMargin';
+import { JobPageSize } from '../models/JobPageSize';
+import { JobSource        } from '../models/JobSource';
+import { JobSourceInputClass } from '../models/JobSourceInput';
+import { JobSourceType } from '../models/JobSourceType';
+import { JobState } from '../models/JobState';
+import { MarkdownToPdfRequest              } from '../models/MarkdownToPdfRequest';
 import { ModelCodeLanguage } from '../models/ModelCodeLanguage';
 import { MoveFolderRequest } from '../models/MoveFolderRequest';
 import { MoveTemplateRequest } from '../models/MoveTemplateRequest';
@@ -312,9 +384,15 @@ import { NumberConditionType } from '../models/NumberConditionType';
 import { NumberPart } from '../models/NumberPart';
 import { OpenSupportTicketRequest              } from '../models/OpenSupportTicketRequest';
 import { OutputFormat } from '../models/OutputFormat';
+import { PDFToImagesRequest        } from '../models/PDFToImagesRequest';
+import { PDFToTextRequest } from '../models/PDFToTextRequest';
 import { PageFormat } from '../models/PageFormat';
 import { PageImage } from '../models/PageImage';
 import { PageImages     } from '../models/PageImages';
+import { PageNumberPosition } from '../models/PageNumberPosition';
+import { PageSize } from '../models/PageSize';
+import { PdfPermissions } from '../models/PdfPermissions';
+import { PdfPermissionsInput } from '../models/PdfPermissionsInput';
 import { PredefinedField         } from '../models/PredefinedField';
 import { PredefinedFieldInput         } from '../models/PredefinedFieldInput';
 import { PublishTemplateVersionRequest   } from '../models/PublishTemplateVersionRequest';
@@ -323,6 +401,7 @@ import { RenameFolderRequest } from '../models/RenameFolderRequest';
 import { ReorderTemplateFieldsRequest } from '../models/ReorderTemplateFieldsRequest';
 import { ReplyToSupportTicketRequest   } from '../models/ReplyToSupportTicketRequest';
 import { RestoreTemplateVersionRequest } from '../models/RestoreTemplateVersionRequest';
+import { RotatePagesRequest } from '../models/RotatePagesRequest';
 import { SendAccountEmailActionTestEmailRequest } from '../models/SendAccountEmailActionTestEmailRequest';
 import { SendSupportFeedbackRequest              } from '../models/SendSupportFeedbackRequest';
 import { ShapeType } from '../models/ShapeType';
@@ -340,6 +419,7 @@ import { SignatureRequestState } from '../models/SignatureRequestState';
 import { SignatureRequestToken        } from '../models/SignatureRequestToken';
 import { SignatureRequestTokenType } from '../models/SignatureRequestTokenType';
 import { SigningOrder } from '../models/SigningOrder';
+import { SplitPdfRequest } from '../models/SplitPdfRequest';
 import { StringConditionType } from '../models/StringConditionType';
 import { Submission                           } from '../models/Submission';
 import { SubmissionAction        } from '../models/SubmissionAction';
@@ -349,6 +429,7 @@ import { SubmissionBatch            } from '../models/SubmissionBatch';
 import { SubmissionBatchState } from '../models/SubmissionBatchState';
 import { SubmissionFiles } from '../models/SubmissionFiles';
 import { SubmissionInput } from '../models/SubmissionInput';
+import { SubmissionJobSource } from '../models/SubmissionJobSource';
 import { SubmissionList } from '../models/SubmissionList';
 import { SubmissionSource } from '../models/SubmissionSource';
 import { SubmissionSourcePdf } from '../models/SubmissionSourcePdf';
@@ -377,9 +458,11 @@ import { SupportTicketReplyOutcome } from '../models/SupportTicketReplyOutcome';
 import { SupportTicketResolution } from '../models/SupportTicketResolution';
 import { SupportTicketStatus } from '../models/SupportTicketStatus';
 import { SupportTicketWatch } from '../models/SupportTicketWatch';
-import { Template                                                                     } from '../models/Template';
+import { Template                                                                        } from '../models/Template';
 import { TemplateActor      } from '../models/TemplateActor';
 import { TemplateActorType } from '../models/TemplateActorType';
+import { TemplateBlankPage } from '../models/TemplateBlankPage';
+import { TemplateBlankPageInput } from '../models/TemplateBlankPageInput';
 import { TemplateDefaults                     } from '../models/TemplateDefaults';
 import { TemplateDefaultsInput                     } from '../models/TemplateDefaultsInput';
 import { TemplateDiff } from '../models/TemplateDiff';
@@ -402,13 +485,16 @@ import { TemplateFields } from '../models/TemplateFields';
 import { TemplateFormMode } from '../models/TemplateFormMode';
 import { TemplateFormSection } from '../models/TemplateFormSection';
 import { TemplateFormSectionInput } from '../models/TemplateFormSectionInput';
+import { TemplateHTMLEngine } from '../models/TemplateHTMLEngine';
 import { TemplateModelCode    } from '../models/TemplateModelCode';
 import { TemplatePageAiError } from '../models/TemplatePageAiError';
 import { TemplatePageAiNamingStatus } from '../models/TemplatePageAiNamingStatus';
 import { TemplatePageFieldsStatus } from '../models/TemplatePageFieldsStatus';
 import { TemplatePageImageStatus } from '../models/TemplatePageImageStatus';
 import { TemplatePageImages } from '../models/TemplatePageImages';
-import { TemplatePageProcessingStatus      } from '../models/TemplatePageProcessingStatus';
+import { TemplatePageList } from '../models/TemplatePageList';
+import { TemplatePageListInput } from '../models/TemplatePageListInput';
+import { TemplatePageProcessingStatus       } from '../models/TemplatePageProcessingStatus';
 import { TemplatePreview         } from '../models/TemplatePreview';
 import { TemplatePreviewState } from '../models/TemplatePreviewState';
 import { TemplateSignerRole } from '../models/TemplateSignerRole';
@@ -429,12 +515,16 @@ import { UpdateEmailActionRequest                  } from '../models/UpdateEmail
 import { UpdateSignatureRequestRequest          } from '../models/UpdateSignatureRequestRequest';
 import { UpdateTemplateDocumentRequest } from '../models/UpdateTemplateDocumentRequest';
 import { UpdateTemplateFieldsRequest } from '../models/UpdateTemplateFieldsRequest';
-import { UpdateTemplateRequest                                                        } from '../models/UpdateTemplateRequest';
+import { UpdateTemplateRequest                                                           } from '../models/UpdateTemplateRequest';
 import { UpdateWebhookRequest            } from '../models/UpdateWebhookRequest';
+import { UploadJobSource } from '../models/UploadJobSource';
 import { UploadMethod } from '../models/UploadMethod';
 import { UploadPresign     } from '../models/UploadPresign';
+import { UrlJobSource } from '../models/UrlJobSource';
 import { UrlSourcePdf } from '../models/UrlSourcePdf';
 import { ValidateSubmissionRequest                     } from '../models/ValidateSubmissionRequest';
+import { WatermarkLayer } from '../models/WatermarkLayer';
+import { WatermarkPdfRequest           } from '../models/WatermarkPdfRequest';
 import { Webhook                     } from '../models/Webhook';
 import { WebhookEventType } from '../models/WebhookEventType';
 import { WebhookList } from '../models/WebhookList';
@@ -481,13 +571,22 @@ let enumsMap: Set<string> = new Set<string>([
     "FieldType",
     "GenerateFilesFormat",
     "GeneratedFileState",
+    "ImageFormat",
     "ImageGravity",
     "ImageScaleType",
+    "JobHtmlEngine",
+    "JobOperation",
+    "JobOperationFilter",
+    "JobPageSize",
+    "JobSourceType",
+    "JobState",
     "ModelCodeLanguage",
     "NumberConditionType",
     "NumberPart",
     "OutputFormat",
     "PageFormat",
+    "PageNumberPosition",
+    "PageSize",
     "ShapeType",
     "SignatureRequestAuthSecondFactorType",
     "SignatureRequestAuthType",
@@ -522,6 +621,7 @@ let enumsMap: Set<string> = new Set<string>([
     "TemplateFieldDependencyOperator",
     "TemplateFieldLogicStatus",
     "TemplateFormMode",
+    "TemplateHTMLEngine",
     "TemplatePageAiError",
     "TemplatePageAiNamingStatus",
     "TemplatePageFieldsStatus",
@@ -534,20 +634,25 @@ let enumsMap: Set<string> = new Set<string>([
     "TextVerticalAlignment",
     "Typeface",
     "UploadMethod",
+    "WatermarkLayer",
     "WebhookEventType",
     "WebhookMode",
 ]);
 
 let typeMap: {[index: string]: any} = {
+    "AddPageNumbersRequest": AddPageNumbersRequest,
     "AddTemplateFieldsRequest": AddTemplateFieldsRequest,
     "AskSupportHelpRequest": AskSupportHelpRequest,
     "AuthenticationCheck": AuthenticationCheck,
+    "Base64JobSource": Base64JobSource,
     "CombinedPdf": CombinedPdf,
     "CombinedPdfFiles": CombinedPdfFiles,
+    "CombinedPdfJobSource": CombinedPdfJobSource,
     "CombinedPdfList": CombinedPdfList,
     "CombinedPdfSource": CombinedPdfSource,
     "CombinedPdfSourceInput": CombinedPdfSourceInputClass,
     "CombinedPdfSourcePdf": CombinedPdfSourcePdf,
+    "CompressPdfRequest": CompressPdfRequest,
     "CopyTemplateRequest": CopyTemplateRequest,
     "CreateAccountEmailActionRequest": CreateAccountEmailActionRequest,
     "CreateCombinedPdfRequest": CreateCombinedPdfRequest,
@@ -563,8 +668,10 @@ let typeMap: {[index: string]: any} = {
     "CreateTemplateRequest": CreateTemplateRequest,
     "CreateWebhookRequest": CreateWebhookRequest,
     "CustomFile": CustomFile,
+    "CustomFileJobSource": CustomFileJobSource,
     "CustomFileList": CustomFileList,
     "CustomFileSourcePdf": CustomFileSourcePdf,
+    "DecryptPdfRequest": DecryptPdfRequest,
     "EmailAction": EmailAction,
     "EmailActionConditions": EmailActionConditions,
     "EmailActionConditionsInput": EmailActionConditionsInput,
@@ -574,9 +681,11 @@ let typeMap: {[index: string]: any} = {
     "EmailDomain": EmailDomain,
     "EmailDomainDnsRecord": EmailDomainDnsRecord,
     "EmailDomainList": EmailDomainList,
+    "EncryptPdfRequest": EncryptPdfRequest,
     "ErrorDetail": ErrorDetail,
     "ErrorInfo": ErrorInfo,
     "ErrorResponse": ErrorResponse,
+    "ExtractPagesRequest": ExtractPagesRequest,
     "Field": Field,
     "FieldComparisonCondition": FieldComparisonCondition,
     "FieldDependency": FieldDependency,
@@ -589,17 +698,33 @@ let typeMap: {[index: string]: any} = {
     "FieldOverride": FieldOverride,
     "FieldPresenceCondition": FieldPresenceCondition,
     "FieldRangeCondition": FieldRangeCondition,
+    "FlattenPdfRequest": FlattenPdfRequest,
     "Folder": Folder,
     "FolderList": FolderList,
     "GenerateSubmissionFilesRequest": GenerateSubmissionFilesRequest,
     "GeneratedFile": GeneratedFile,
+    "HTMLToPdfRequest": HTMLToPdfRequest,
     "HtmlEngineOptions": HtmlEngineOptions,
     "HtmlEngineOptionsInput": HtmlEngineOptionsInput,
+    "ImagesToPdfRequest": ImagesToPdfRequest,
+    "Job": Job,
+    "JobFile": JobFile,
+    "JobFileJobSource": JobFileJobSource,
+    "JobList": JobList,
+    "JobOptions": JobOptions,
+    "JobPageMargin": JobPageMargin,
+    "JobSource": JobSource,
+    "JobSourceInput": JobSourceInputClass,
+    "MarkdownToPdfRequest": MarkdownToPdfRequest,
     "MoveFolderRequest": MoveFolderRequest,
     "MoveTemplateRequest": MoveTemplateRequest,
     "OpenSupportTicketRequest": OpenSupportTicketRequest,
+    "PDFToImagesRequest": PDFToImagesRequest,
+    "PDFToTextRequest": PDFToTextRequest,
     "PageImage": PageImage,
     "PageImages": PageImages,
+    "PdfPermissions": PdfPermissions,
+    "PdfPermissionsInput": PdfPermissionsInput,
     "PredefinedField": PredefinedField,
     "PredefinedFieldInput": PredefinedFieldInput,
     "PublishTemplateVersionRequest": PublishTemplateVersionRequest,
@@ -608,6 +733,7 @@ let typeMap: {[index: string]: any} = {
     "ReorderTemplateFieldsRequest": ReorderTemplateFieldsRequest,
     "ReplyToSupportTicketRequest": ReplyToSupportTicketRequest,
     "RestoreTemplateVersionRequest": RestoreTemplateVersionRequest,
+    "RotatePagesRequest": RotatePagesRequest,
     "SendAccountEmailActionTestEmailRequest": SendAccountEmailActionTestEmailRequest,
     "SendSupportFeedbackRequest": SendSupportFeedbackRequest,
     "SignatureRequest": SignatureRequest,
@@ -615,11 +741,13 @@ let typeMap: {[index: string]: any} = {
     "SignatureRequestInput": SignatureRequestInput,
     "SignatureRequestReminders": SignatureRequestReminders,
     "SignatureRequestToken": SignatureRequestToken,
+    "SplitPdfRequest": SplitPdfRequest,
     "Submission": Submission,
     "SubmissionAction": SubmissionAction,
     "SubmissionBatch": SubmissionBatch,
     "SubmissionFiles": SubmissionFiles,
     "SubmissionInput": SubmissionInput,
+    "SubmissionJobSource": SubmissionJobSource,
     "SubmissionList": SubmissionList,
     "SubmissionSourcePdf": SubmissionSourcePdf,
     "SubmissionSummary": SubmissionSummary,
@@ -637,6 +765,8 @@ let typeMap: {[index: string]: any} = {
     "SupportTicketWatch": SupportTicketWatch,
     "Template": Template,
     "TemplateActor": TemplateActor,
+    "TemplateBlankPage": TemplateBlankPage,
+    "TemplateBlankPageInput": TemplateBlankPageInput,
     "TemplateDefaults": TemplateDefaults,
     "TemplateDefaultsInput": TemplateDefaultsInput,
     "TemplateDiff": TemplateDiff,
@@ -655,6 +785,8 @@ let typeMap: {[index: string]: any} = {
     "TemplateFormSectionInput": TemplateFormSectionInput,
     "TemplateModelCode": TemplateModelCode,
     "TemplatePageImages": TemplatePageImages,
+    "TemplatePageList": TemplatePageList,
+    "TemplatePageListInput": TemplatePageListInput,
     "TemplatePageProcessingStatus": TemplatePageProcessingStatus,
     "TemplatePreview": TemplatePreview,
     "TemplateSignerRole": TemplateSignerRole,
@@ -671,9 +803,12 @@ let typeMap: {[index: string]: any} = {
     "UpdateTemplateFieldsRequest": UpdateTemplateFieldsRequest,
     "UpdateTemplateRequest": UpdateTemplateRequest,
     "UpdateWebhookRequest": UpdateWebhookRequest,
+    "UploadJobSource": UploadJobSource,
     "UploadPresign": UploadPresign,
+    "UrlJobSource": UrlJobSource,
     "UrlSourcePdf": UrlSourcePdf,
     "ValidateSubmissionRequest": ValidateSubmissionRequest,
+    "WatermarkPdfRequest": WatermarkPdfRequest,
     "Webhook": Webhook,
     "WebhookList": WebhookList,
 }

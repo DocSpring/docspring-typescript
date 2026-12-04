@@ -13,7 +13,7 @@
 import { HttpFile } from '../http/http';
 
 /**
-* An image of one page of a PDF, a PNG of a submission's page or a JPEG of a template's.
+* An image of one page of a PDF, a PNG of a submission's page or a JPEG of a template's. A blank page that was added to a template (its `page_list`) has no image file: it's a white page of this `width` and `height`.
 */
 export class PageImage {
     /**
@@ -29,7 +29,7 @@ export class PageImage {
     */
     'height': number;
     /**
-    * A temporary link to download the image. A submission's is null when your account turns off download links for submissions.
+    * A temporary link to download the image. A submission's is null when your account turns off download links for submissions, and so is a template's blank page's, which has no image file.
     */
     'download_url': string | null;
     /**
@@ -45,7 +45,7 @@ export class PageImage {
     */
     'content_type': string;
     /**
-    * The image's size in bytes.
+    * The image's size in bytes. 0 for a template's blank page.
     */
     'size': number;
     /**

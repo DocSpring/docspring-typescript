@@ -38,7 +38,7 @@ export class HtmlEngineOptionsInput {
     */
     'landscape'?: boolean;
     /**
-    * Print background colors and images.
+    * Print the background the template's CSS gives the whole page (on `html` or `body`), inside the page margins. Other elements' backgrounds always print.
     */
     'print_background'?: boolean;
     /**

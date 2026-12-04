@@ -37,6 +37,10 @@ export class TemplatePageProcessingStatus {
     */
     'ai_error': TemplatePageAiError | (string & {}) | null;
     /**
+    * True when `ai_error` is `credits` only because today's pool of free AI pages, which free accounts share, ran short: the account still has free AI pages this month, and setting up the fields again after midnight UTC names them. False otherwise.
+    */
+    'ai_daily_pool': boolean;
+    /**
     * While AI names the page's fields, the boxes field detection found: `[x, y, width, height]` in PDF points from the page's top-left corner. Null otherwise.
     */
     'detected_boxes': Array<Array<number>> | null;
@@ -68,6 +72,12 @@ export class TemplatePageProcessingStatus {
             "name": "ai_error",
             "baseName": "ai_error",
             "type": "TemplatePageAiError",
+            "format": ""
+        },
+        {
+            "name": "ai_daily_pool",
+            "baseName": "ai_daily_pool",
+            "type": "boolean",
             "format": ""
         },
         {

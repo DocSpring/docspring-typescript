@@ -23,6 +23,8 @@ import { TemplateDocument } from '../models/TemplateDocument';
 import { TemplateFieldDependency } from '../models/TemplateFieldDependency';
 import { TemplateFormMode } from '../models/TemplateFormMode';
 import { TemplateFormSection } from '../models/TemplateFormSection';
+import { TemplateHTMLEngine } from '../models/TemplateHTMLEngine';
+import { TemplatePageList } from '../models/TemplatePageList';
 import { TemplateSignerRole } from '../models/TemplateSignerRole';
 import { TemplateType } from '../models/TemplateType';
 import { TemplateVersion } from '../models/TemplateVersion';
@@ -92,6 +94,10 @@ export class Template {
     * When the template was last updated.
     */
     'updated_at': Date;
+    /**
+    * A PDF template's pages in the order its generated PDFs have them, when they've been reordered or deleted, or blank pages added (the Pages tab in the template editor). Null when generated PDFs have the PDF's pages in order, and for other templates. Setting it to null puts the PDF's pages back in order and removes the blank pages. Replacing the PDF resets it. Fields stay on their pages: a deleted page's fields are kept, and left out of the template's fields, its schema and generated PDFs until the page is back. A blank page with fields can be deleted (left out of `pages`), but not removed from `blank_pages`.
+    */
+    'page_list': TemplatePageList | null;
     /**
     * The published version this is, such as `1.2.0`. Null for the draft.
     */
@@ -282,9 +288,17 @@ export class Template {
     */
     'html_engine_options': HtmlEngineOptions | null;
     /**
-    * Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `<` or `&` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1, default to false, which prints every value as HTML. Null for other templates.
+    * Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `<` or `&` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1 (except Markdown templates), default to false, which prints every value as HTML. Null for other templates.
     */
     'html_escape_data': boolean | null;
+    /**
+    * Whether an HTML template's `html` is Markdown: GitHub Flavored Markdown, which can also hold HTML. DocSpring renders its Liquid, then converts it to HTML, and values it prints are never read as Markdown. The header and footer HTML stay HTML. A Markdown template created without `scss` gets DocSpring's Markdown stylesheet. Defaults to false. Null for other templates.
+    */
+    'markdown': boolean | null;
+    /**
+    * What renders an HTML template's PDFs: `standard` (DocSpring's own renderer, much faster, and its previews follow your changes in the template editor) or `chromium` (headless Chrome, for JavaScript and the CSS that `standard` doesn't support). New HTML templates use your account's default for new templates of their kind, Markdown or not (`standard` unless your account chose `chromium`). Null for other templates.
+    */
+    'html_engine': TemplateHTMLEngine | (string & {}) | null;
     /**
     * A page design's layout: its page setup, its sections and the elements placed in them, in the Page Designer layout format (https://docspring.com/docs/page-designer/layout-format/). Its JSON Schema is at https://docspring.com/schemas/page-designer/layout.v1.json. Null for other templates. Setting it replaces the whole layout, and DocSpring adds a field for each value it reads. Left out when a page design is created, it starts with an empty page.
     */
@@ -396,6 +410,12 @@ export class Template {
             "baseName": "updated_at",
             "type": "Date",
             "format": "date-time"
+        },
+        {
+            "name": "page_list",
+            "baseName": "page_list",
+            "type": "TemplatePageList",
+            "format": ""
         },
         {
             "name": "version",
@@ -689,6 +709,18 @@ export class Template {
             "name": "html_escape_data",
             "baseName": "html_escape_data",
             "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "markdown",
+            "baseName": "markdown",
+            "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "html_engine",
+            "baseName": "html_engine",
+            "type": "TemplateHTMLEngine",
             "format": ""
         },
         {

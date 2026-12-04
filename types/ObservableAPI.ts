@@ -3,21 +3,25 @@ import { Configuration, ConfigurationOptions, mergeConfiguration } from '../conf
 import type { Middleware } from '../middleware';
 import { Observable, of, from } from '../rxjsStub';
 import {mergeMap, map} from  '../rxjsStub';
+import { AddPageNumbersRequest } from '../models/AddPageNumbersRequest';
 import { AddTemplateFieldsRequest } from '../models/AddTemplateFieldsRequest';
 import { AiFieldNamingLanguage } from '../models/AiFieldNamingLanguage';
 import { AskSupportHelpRequest } from '../models/AskSupportHelpRequest';
 import { AuthenticationCheck } from '../models/AuthenticationCheck';
 import { BarcodeSymbology } from '../models/BarcodeSymbology';
+import { Base64JobSource } from '../models/Base64JobSource';
 import { CheckCharacter } from '../models/CheckCharacter';
 import { CombinedFieldType } from '../models/CombinedFieldType';
 import { CombinedPdf } from '../models/CombinedPdf';
 import { CombinedPdfFiles } from '../models/CombinedPdfFiles';
+import { CombinedPdfJobSource } from '../models/CombinedPdfJobSource';
 import { CombinedPdfList } from '../models/CombinedPdfList';
 import { CombinedPdfSource } from '../models/CombinedPdfSource';
 import { CombinedPdfSourceInput } from '../models/CombinedPdfSourceInput';
 import { CombinedPdfSourcePdf } from '../models/CombinedPdfSourcePdf';
 import { CombinedPdfSourceType } from '../models/CombinedPdfSourceType';
 import { CombinedPdfState } from '../models/CombinedPdfState';
+import { CompressPdfRequest } from '../models/CompressPdfRequest';
 import { CopyTemplateRequest } from '../models/CopyTemplateRequest';
 import { CreateAccountEmailActionRequest } from '../models/CreateAccountEmailActionRequest';
 import { CreateCombinedPdfRequest } from '../models/CreateCombinedPdfRequest';
@@ -33,8 +37,10 @@ import { CreateTemplatePreviewRequest } from '../models/CreateTemplatePreviewReq
 import { CreateTemplateRequest } from '../models/CreateTemplateRequest';
 import { CreateWebhookRequest } from '../models/CreateWebhookRequest';
 import { CustomFile } from '../models/CustomFile';
+import { CustomFileJobSource } from '../models/CustomFileJobSource';
 import { CustomFileList } from '../models/CustomFileList';
 import { CustomFileSourcePdf } from '../models/CustomFileSourcePdf';
+import { DecryptPdfRequest } from '../models/DecryptPdfRequest';
 import { DnsRecordType } from '../models/DnsRecordType';
 import { EmailAction } from '../models/EmailAction';
 import { EmailActionConditions } from '../models/EmailActionConditions';
@@ -52,11 +58,13 @@ import { EmailDomainDnsRecordPurpose } from '../models/EmailDomainDnsRecordPurpo
 import { EmailDomainList } from '../models/EmailDomainList';
 import { EmailDomainRecordState } from '../models/EmailDomainRecordState';
 import { EmailDomainState } from '../models/EmailDomainState';
+import { EncryptPdfRequest } from '../models/EncryptPdfRequest';
 import { ErrorCode } from '../models/ErrorCode';
 import { ErrorDetail } from '../models/ErrorDetail';
 import { ErrorInfo } from '../models/ErrorInfo';
 import { ErrorResponse } from '../models/ErrorResponse';
 import { ExpirationInterval } from '../models/ExpirationInterval';
+import { ExtractPagesRequest } from '../models/ExtractPagesRequest';
 import { Field } from '../models/Field';
 import { FieldComparisonCondition } from '../models/FieldComparisonCondition';
 import { FieldComparisonOperator } from '../models/FieldComparisonOperator';
@@ -79,16 +87,35 @@ import { FieldSetupLogic } from '../models/FieldSetupLogic';
 import { FieldSetupNaming } from '../models/FieldSetupNaming';
 import { FieldSetupSource } from '../models/FieldSetupSource';
 import { FieldType } from '../models/FieldType';
+import { FlattenPdfRequest } from '../models/FlattenPdfRequest';
 import { Folder } from '../models/Folder';
 import { FolderList } from '../models/FolderList';
 import { GenerateFilesFormat } from '../models/GenerateFilesFormat';
 import { GenerateSubmissionFilesRequest } from '../models/GenerateSubmissionFilesRequest';
 import { GeneratedFile } from '../models/GeneratedFile';
 import { GeneratedFileState } from '../models/GeneratedFileState';
+import { HTMLToPdfRequest } from '../models/HTMLToPdfRequest';
 import { HtmlEngineOptions } from '../models/HtmlEngineOptions';
 import { HtmlEngineOptionsInput } from '../models/HtmlEngineOptionsInput';
+import { ImageFormat } from '../models/ImageFormat';
 import { ImageGravity } from '../models/ImageGravity';
 import { ImageScaleType } from '../models/ImageScaleType';
+import { ImagesToPdfRequest } from '../models/ImagesToPdfRequest';
+import { Job } from '../models/Job';
+import { JobFile } from '../models/JobFile';
+import { JobFileJobSource } from '../models/JobFileJobSource';
+import { JobHtmlEngine } from '../models/JobHtmlEngine';
+import { JobList } from '../models/JobList';
+import { JobOperation } from '../models/JobOperation';
+import { JobOperationFilter } from '../models/JobOperationFilter';
+import { JobOptions } from '../models/JobOptions';
+import { JobPageMargin } from '../models/JobPageMargin';
+import { JobPageSize } from '../models/JobPageSize';
+import { JobSource } from '../models/JobSource';
+import { JobSourceInput } from '../models/JobSourceInput';
+import { JobSourceType } from '../models/JobSourceType';
+import { JobState } from '../models/JobState';
+import { MarkdownToPdfRequest } from '../models/MarkdownToPdfRequest';
 import { ModelCodeLanguage } from '../models/ModelCodeLanguage';
 import { MoveFolderRequest } from '../models/MoveFolderRequest';
 import { MoveTemplateRequest } from '../models/MoveTemplateRequest';
@@ -96,9 +123,15 @@ import { NumberConditionType } from '../models/NumberConditionType';
 import { NumberPart } from '../models/NumberPart';
 import { OpenSupportTicketRequest } from '../models/OpenSupportTicketRequest';
 import { OutputFormat } from '../models/OutputFormat';
+import { PDFToImagesRequest } from '../models/PDFToImagesRequest';
+import { PDFToTextRequest } from '../models/PDFToTextRequest';
 import { PageFormat } from '../models/PageFormat';
 import { PageImage } from '../models/PageImage';
 import { PageImages } from '../models/PageImages';
+import { PageNumberPosition } from '../models/PageNumberPosition';
+import { PageSize } from '../models/PageSize';
+import { PdfPermissions } from '../models/PdfPermissions';
+import { PdfPermissionsInput } from '../models/PdfPermissionsInput';
 import { PredefinedField } from '../models/PredefinedField';
 import { PredefinedFieldInput } from '../models/PredefinedFieldInput';
 import { PublishTemplateVersionRequest } from '../models/PublishTemplateVersionRequest';
@@ -107,6 +140,7 @@ import { RenameFolderRequest } from '../models/RenameFolderRequest';
 import { ReorderTemplateFieldsRequest } from '../models/ReorderTemplateFieldsRequest';
 import { ReplyToSupportTicketRequest } from '../models/ReplyToSupportTicketRequest';
 import { RestoreTemplateVersionRequest } from '../models/RestoreTemplateVersionRequest';
+import { RotatePagesRequest } from '../models/RotatePagesRequest';
 import { SendAccountEmailActionTestEmailRequest } from '../models/SendAccountEmailActionTestEmailRequest';
 import { SendSupportFeedbackRequest } from '../models/SendSupportFeedbackRequest';
 import { ShapeType } from '../models/ShapeType';
@@ -124,6 +158,7 @@ import { SignatureRequestState } from '../models/SignatureRequestState';
 import { SignatureRequestToken } from '../models/SignatureRequestToken';
 import { SignatureRequestTokenType } from '../models/SignatureRequestTokenType';
 import { SigningOrder } from '../models/SigningOrder';
+import { SplitPdfRequest } from '../models/SplitPdfRequest';
 import { StringConditionType } from '../models/StringConditionType';
 import { Submission } from '../models/Submission';
 import { SubmissionAction } from '../models/SubmissionAction';
@@ -133,6 +168,7 @@ import { SubmissionBatch } from '../models/SubmissionBatch';
 import { SubmissionBatchState } from '../models/SubmissionBatchState';
 import { SubmissionFiles } from '../models/SubmissionFiles';
 import { SubmissionInput } from '../models/SubmissionInput';
+import { SubmissionJobSource } from '../models/SubmissionJobSource';
 import { SubmissionList } from '../models/SubmissionList';
 import { SubmissionSource } from '../models/SubmissionSource';
 import { SubmissionSourcePdf } from '../models/SubmissionSourcePdf';
@@ -164,6 +200,8 @@ import { SupportTicketWatch } from '../models/SupportTicketWatch';
 import { Template } from '../models/Template';
 import { TemplateActor } from '../models/TemplateActor';
 import { TemplateActorType } from '../models/TemplateActorType';
+import { TemplateBlankPage } from '../models/TemplateBlankPage';
+import { TemplateBlankPageInput } from '../models/TemplateBlankPageInput';
 import { TemplateDefaults } from '../models/TemplateDefaults';
 import { TemplateDefaultsInput } from '../models/TemplateDefaultsInput';
 import { TemplateDiff } from '../models/TemplateDiff';
@@ -186,12 +224,15 @@ import { TemplateFields } from '../models/TemplateFields';
 import { TemplateFormMode } from '../models/TemplateFormMode';
 import { TemplateFormSection } from '../models/TemplateFormSection';
 import { TemplateFormSectionInput } from '../models/TemplateFormSectionInput';
+import { TemplateHTMLEngine } from '../models/TemplateHTMLEngine';
 import { TemplateModelCode } from '../models/TemplateModelCode';
 import { TemplatePageAiError } from '../models/TemplatePageAiError';
 import { TemplatePageAiNamingStatus } from '../models/TemplatePageAiNamingStatus';
 import { TemplatePageFieldsStatus } from '../models/TemplatePageFieldsStatus';
 import { TemplatePageImageStatus } from '../models/TemplatePageImageStatus';
 import { TemplatePageImages } from '../models/TemplatePageImages';
+import { TemplatePageList } from '../models/TemplatePageList';
+import { TemplatePageListInput } from '../models/TemplatePageListInput';
 import { TemplatePageProcessingStatus } from '../models/TemplatePageProcessingStatus';
 import { TemplatePreview } from '../models/TemplatePreview';
 import { TemplatePreviewState } from '../models/TemplatePreviewState';
@@ -215,10 +256,14 @@ import { UpdateTemplateDocumentRequest } from '../models/UpdateTemplateDocumentR
 import { UpdateTemplateFieldsRequest } from '../models/UpdateTemplateFieldsRequest';
 import { UpdateTemplateRequest } from '../models/UpdateTemplateRequest';
 import { UpdateWebhookRequest } from '../models/UpdateWebhookRequest';
+import { UploadJobSource } from '../models/UploadJobSource';
 import { UploadMethod } from '../models/UploadMethod';
 import { UploadPresign } from '../models/UploadPresign';
+import { UrlJobSource } from '../models/UrlJobSource';
 import { UrlSourcePdf } from '../models/UrlSourcePdf';
 import { ValidateSubmissionRequest } from '../models/ValidateSubmissionRequest';
+import { WatermarkLayer } from '../models/WatermarkLayer';
+import { WatermarkPdfRequest } from '../models/WatermarkPdfRequest';
 import { Webhook } from '../models/Webhook';
 import { WebhookEventType } from '../models/WebhookEventType';
 import { WebhookList } from '../models/WebhookList';
@@ -238,6 +283,44 @@ export class ObservableClient {
         this.configuration = configuration;
         this.requestFactory = requestFactory || new ClientRequestFactory(configuration);
         this.responseProcessor = responseProcessor || new ClientResponseProcessor();
+    }
+
+    /**
+     * Numbers the pages with a label such as "Page 2 of 9", where you choose.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Add page numbers
+     * @param body The PDF, and where to put the page numbers.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public addPageNumbersWithHttpInfo(body: AddPageNumbersRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<HttpInfo<Job>> {
+        const _config = mergeConfiguration(this.configuration, _options);
+
+        const requestContextPromise = this.requestFactory.addPageNumbers(body, wait, idempotencyKey, _config);
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of _config.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of _config.middleware.reverse()) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.addPageNumbersWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     * Numbers the pages with a label such as "Page 2 of 9", where you choose.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Add page numbers
+     * @param body The PDF, and where to put the page numbers.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public addPageNumbers(body: AddPageNumbersRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<Job> {
+        return this.addPageNumbersWithHttpInfo(body, wait, idempotencyKey, _options).pipe(map((apiResponse: HttpInfo<Job>) => apiResponse.data));
     }
 
     /**
@@ -279,7 +362,7 @@ export class ObservableClient {
     }
 
     /**
-     * Asks DocSpring's AI help a question, and answers it at once from DocSpring's documentation: how to do something, what an error means, whether something is supported. An AI agent calls this first when a request fails or it isn't sure how to do what its user asked. It opens no ticket and reaches no person, so there's nothing to ask the user first.  The answer comes from the documentation and nothing else: it knows nothing about your account, templates or documents. When it doesn't solve the problem, send feedback or open a support ticket (`next`).  It needs no credentials. With them, the question counts against your account's daily limit, which is higher than an anonymous caller's, and higher again for accounts on a paid plan. On a sync.api host the response waits for the answer; on other hosts it's the pending help request, to get until its `state` isn't `pending`. 
+     * Asks DocSpring's AI help a question: how to do something, what an error means, whether something is supported. An AI agent calls this first when a request fails or it isn't sure how to do what its user asked. It opens no ticket and reaches no person, so there's nothing to ask the user first.  It answers from what DocSpring has published: the documentation, this API reference, the changelog, the agent skills, and support notes on known limitations and what's planned. It knows nothing about your account, templates or documents. When it doesn't solve the problem, send feedback or open a support ticket (`next`). For a follow-up, send the questions and answers so far as `conversation`.  Tokens and keys it recognises, and the values of a submission's `data` object, are removed from the question before it's stored or answered. It needs no credentials. With them, the question counts against your account's daily limit, which is higher than an anonymous caller's, and higher again for accounts on a paid plan. On a sync.api host the response waits for the answer; on other hosts it's the pending help request, to get until its `state` isn't `pending`. 
      * Ask for help
      * @param body A question about DocSpring. Never include secrets, credentials or your users' data.
      * @param [wait] On a sync.api host, whether to wait for the answer (the default). With `false`, and on other hosts, the response is the pending help request: get it until its `state` isn't `pending`.
@@ -306,7 +389,7 @@ export class ObservableClient {
     }
 
     /**
-     * Asks DocSpring's AI help a question, and answers it at once from DocSpring's documentation: how to do something, what an error means, whether something is supported. An AI agent calls this first when a request fails or it isn't sure how to do what its user asked. It opens no ticket and reaches no person, so there's nothing to ask the user first.  The answer comes from the documentation and nothing else: it knows nothing about your account, templates or documents. When it doesn't solve the problem, send feedback or open a support ticket (`next`).  It needs no credentials. With them, the question counts against your account's daily limit, which is higher than an anonymous caller's, and higher again for accounts on a paid plan. On a sync.api host the response waits for the answer; on other hosts it's the pending help request, to get until its `state` isn't `pending`. 
+     * Asks DocSpring's AI help a question: how to do something, what an error means, whether something is supported. An AI agent calls this first when a request fails or it isn't sure how to do what its user asked. It opens no ticket and reaches no person, so there's nothing to ask the user first.  It answers from what DocSpring has published: the documentation, this API reference, the changelog, the agent skills, and support notes on known limitations and what's planned. It knows nothing about your account, templates or documents. When it doesn't solve the problem, send feedback or open a support ticket (`next`). For a follow-up, send the questions and answers so far as `conversation`.  Tokens and keys it recognises, and the values of a submission's `data` object, are removed from the question before it's stored or answered. It needs no credentials. With them, the question counts against your account's daily limit, which is higher than an anonymous caller's, and higher again for accounts on a paid plan. On a sync.api host the response waits for the answer; on other hosts it's the pending help request, to get until its `state` isn't `pending`. 
      * Ask for help
      * @param body A question about DocSpring. Never include secrets, credentials or your users' data.
      * @param [wait] On a sync.api host, whether to wait for the answer (the default). With `false`, and on other hosts, the response is the pending help request: get it until its `state` isn't `pending`.
@@ -314,6 +397,44 @@ export class ObservableClient {
      */
     public askSupportHelp(body: AskSupportHelpRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<SupportHelp> {
         return this.askSupportHelpWithHttpInfo(body, wait, idempotencyKey, _options).pipe(map((apiResponse: HttpInfo<SupportHelp>) => apiResponse.data));
+    }
+
+    /**
+     * Makes a PDF smaller without losing quality: streams are recompressed and objects packed, and images keep their quality.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Compress a PDF
+     * @param body The PDF to compress. Compression is lossless: streams are recompressed and objects packed, and images keep their quality. A PDF that can't be made smaller comes back as it was.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public compressPdfWithHttpInfo(body: CompressPdfRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<HttpInfo<Job>> {
+        const _config = mergeConfiguration(this.configuration, _options);
+
+        const requestContextPromise = this.requestFactory.compressPdf(body, wait, idempotencyKey, _config);
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of _config.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of _config.middleware.reverse()) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.compressPdfWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     * Makes a PDF smaller without losing quality: streams are recompressed and objects packed, and images keep their quality.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Compress a PDF
+     * @param body The PDF to compress. Compression is lossless: streams are recompressed and objects packed, and images keep their quality. A PDF that can't be made smaller comes back as it was.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public compressPdf(body: CompressPdfRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<Job> {
+        return this.compressPdfWithHttpInfo(body, wait, idempotencyKey, _options).pipe(map((apiResponse: HttpInfo<Job>) => apiResponse.data));
     }
 
     /**
@@ -845,6 +966,44 @@ export class ObservableClient {
     }
 
     /**
+     * Removes the password and permissions from a PDF you have the password for.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Decrypt a PDF
+     * @param body The encrypted PDF and its password. A PDF that only limits printing or copying opens without one, and decrypting it removes the limits.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public decryptPdfWithHttpInfo(body: DecryptPdfRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<HttpInfo<Job>> {
+        const _config = mergeConfiguration(this.configuration, _options);
+
+        const requestContextPromise = this.requestFactory.decryptPdf(body, wait, idempotencyKey, _config);
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of _config.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of _config.middleware.reverse()) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.decryptPdfWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     * Removes the password and permissions from a PDF you have the password for.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Decrypt a PDF
+     * @param body The encrypted PDF and its password. A PDF that only limits printing or copying opens without one, and decrypting it removes the limits.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public decryptPdf(body: DecryptPdfRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<Job> {
+        return this.decryptPdfWithHttpInfo(body, wait, idempotencyKey, _options).pipe(map((apiResponse: HttpInfo<Job>) => apiResponse.data));
+    }
+
+    /**
      * Deletes one of your account's email actions, with every template's customization of it. Emails it has already queued for submissions aren't sent. Submissions keep the record of the emails it sent. 
      * Delete an account email action
      * @param emailActionId The account email action's ID.
@@ -1065,6 +1224,42 @@ export class ObservableClient {
     }
 
     /**
+     * Deletes a job's files now, instead of when it expires, and returns the expired job. A job that hasn't finished is cancelled: it fails with an `error_message` saying it was deleted, and isn't charged.
+     * Delete a job
+     * @param jobId The job's ID.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public deleteJobWithHttpInfo(jobId: string, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<HttpInfo<Job>> {
+        const _config = mergeConfiguration(this.configuration, _options);
+
+        const requestContextPromise = this.requestFactory.deleteJob(jobId, idempotencyKey, _config);
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of _config.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of _config.middleware.reverse()) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.deleteJobWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     * Deletes a job's files now, instead of when it expires, and returns the expired job. A job that hasn't finished is cancelled: it fails with an `error_message` saying it was deleted, and isn't charged.
+     * Delete a job
+     * @param jobId The job's ID.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public deleteJob(jobId: string, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<Job> {
+        return this.deleteJobWithHttpInfo(jobId, idempotencyKey, _options).pipe(map((apiResponse: HttpInfo<Job>) => apiResponse.data));
+    }
+
+    /**
      * Deletes a template's draft and all of its published versions, or one published version (`version`). Returns the template as it was before it was deleted. A deleted template can be restored from Trash in the dashboard for a limited time; a single deleted version can't. 
      * Delete a template
      * @param templateId The template's ID.
@@ -1139,6 +1334,44 @@ export class ObservableClient {
     }
 
     /**
+     * Encrypts a PDF with AES-256: a password to open it, and limits on printing, copying and changes. Passwords are never shown in the job's `options`.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Encrypt a PDF
+     * @param body The PDF, and the passwords and permissions to encrypt it with (AES-256).
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public encryptPdfWithHttpInfo(body: EncryptPdfRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<HttpInfo<Job>> {
+        const _config = mergeConfiguration(this.configuration, _options);
+
+        const requestContextPromise = this.requestFactory.encryptPdf(body, wait, idempotencyKey, _config);
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of _config.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of _config.middleware.reverse()) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.encryptPdfWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     * Encrypts a PDF with AES-256: a password to open it, and limits on printing, copying and changes. Passwords are never shown in the job's `options`.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Encrypt a PDF
+     * @param body The PDF, and the passwords and permissions to encrypt it with (AES-256).
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public encryptPdf(body: EncryptPdfRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<Job> {
+        return this.encryptPdfWithHttpInfo(body, wait, idempotencyKey, _options).pipe(map((apiResponse: HttpInfo<Job>) => apiResponse.data));
+    }
+
+    /**
      * Deletes a combined PDF's PDF and returns the expired combined PDF.
      * Expire a combined PDF
      * @param combinedPdfId The combined PDF's ID.
@@ -1208,6 +1441,82 @@ export class ObservableClient {
      */
     public expireSubmission(submissionId: string, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<Submission> {
         return this.expireSubmissionWithHttpInfo(submissionId, idempotencyKey, _options).pipe(map((apiResponse: HttpInfo<Submission>) => apiResponse.data));
+    }
+
+    /**
+     * Makes a PDF of the pages you list, in that order. Use it to remove or reorder pages too.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Extract pages from a PDF
+     * @param body The PDF, and the pages to put in the new one.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public extractPagesWithHttpInfo(body: ExtractPagesRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<HttpInfo<Job>> {
+        const _config = mergeConfiguration(this.configuration, _options);
+
+        const requestContextPromise = this.requestFactory.extractPages(body, wait, idempotencyKey, _config);
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of _config.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of _config.middleware.reverse()) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.extractPagesWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     * Makes a PDF of the pages you list, in that order. Use it to remove or reorder pages too.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Extract pages from a PDF
+     * @param body The PDF, and the pages to put in the new one.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public extractPages(body: ExtractPagesRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<Job> {
+        return this.extractPagesWithHttpInfo(body, wait, idempotencyKey, _options).pipe(map((apiResponse: HttpInfo<Job>) => apiResponse.data));
+    }
+
+    /**
+     * Draws a PDF's form fields and annotations into its pages, so they can't be changed.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Flatten a PDF
+     * @param body The PDF whose form fields and annotations become part of its pages, so they can't be changed.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public flattenPdfWithHttpInfo(body: FlattenPdfRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<HttpInfo<Job>> {
+        const _config = mergeConfiguration(this.configuration, _options);
+
+        const requestContextPromise = this.requestFactory.flattenPdf(body, wait, idempotencyKey, _config);
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of _config.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of _config.middleware.reverse()) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.flattenPdfWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     * Draws a PDF's form fields and annotations into its pages, so they can't be changed.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Flatten a PDF
+     * @param body The PDF whose form fields and annotations become part of its pages, so they can't be changed.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public flattenPdf(body: FlattenPdfRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<Job> {
+        return this.flattenPdfWithHttpInfo(body, wait, idempotencyKey, _options).pipe(map((apiResponse: HttpInfo<Job>) => apiResponse.data));
     }
 
     /**
@@ -1490,6 +1799,40 @@ export class ObservableClient {
      */
     public getFolder(folderId: string, _options?: ConfigurationOptions): Observable<Folder> {
         return this.getFolderWithHttpInfo(folderId, _options).pipe(map((apiResponse: HttpInfo<Folder>) => apiResponse.data));
+    }
+
+    /**
+     * Returns a job, with temporary links to download the files it made once it has run.
+     * Get a job
+     * @param jobId The job's ID.
+     */
+    public getJobWithHttpInfo(jobId: string, _options?: ConfigurationOptions): Observable<HttpInfo<Job>> {
+        const _config = mergeConfiguration(this.configuration, _options);
+
+        const requestContextPromise = this.requestFactory.getJob(jobId, _config);
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of _config.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of _config.middleware.reverse()) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.getJobWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     * Returns a job, with temporary links to download the files it made once it has run.
+     * Get a job
+     * @param jobId The job's ID.
+     */
+    public getJob(jobId: string, _options?: ConfigurationOptions): Observable<Job> {
+        return this.getJobWithHttpInfo(jobId, _options).pipe(map((apiResponse: HttpInfo<Job>) => apiResponse.data));
     }
 
     /**
@@ -1811,7 +2154,7 @@ export class ObservableClient {
     }
 
     /**
-     * Returns a JPEG image of each page of a PDF template's PDF, with temporary links to download them: the draft's PDF, or a published version's. Use them to see the pages that fields are placed on. 
+     * Returns a JPEG image of each page of a PDF template, with temporary links to download them: the draft's pages, or a published version's. Use them to see the pages that fields are placed on. They're the pages the template's generated PDFs have, in their order (its `page_list`). 
      * Get images of a template's pages
      * @param templateId The template's ID.
      * @param [version] A published version (`1.2.0`, or `1` for the latest 1.x.x), `latest` (the newest published version, or the draft when none has been published) or `draft`. Default `draft`.
@@ -1837,7 +2180,7 @@ export class ObservableClient {
     }
 
     /**
-     * Returns a JPEG image of each page of a PDF template's PDF, with temporary links to download them: the draft's PDF, or a published version's. Use them to see the pages that fields are placed on. 
+     * Returns a JPEG image of each page of a PDF template, with temporary links to download them: the draft's pages, or a published version's. Use them to see the pages that fields are placed on. They're the pages the template's generated PDFs have, in their order (its `page_list`). 
      * Get images of a template's pages
      * @param templateId The template's ID.
      * @param [version] A published version (`1.2.0`, or `1` for the latest 1.x.x), `latest` (the newest published version, or the draft when none has been published) or `draft`. Default `draft`.
@@ -1950,6 +2293,82 @@ export class ObservableClient {
      */
     public getWebhook(webhookId: string, _options?: ConfigurationOptions): Observable<Webhook> {
         return this.getWebhookWithHttpInfo(webhookId, _options).pipe(map((apiResponse: HttpInfo<Webhook>) => apiResponse.data));
+    }
+
+    /**
+     * Converts a page of HTML and CSS to PDF, with the page size, margins, header and footer you send. DocSpring's Standard engine converts it, which doesn't run JavaScript: a page with a script element fails. To fill a page in with data, make it an HTML template instead.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Convert HTML to a PDF
+     * @param body A page of HTML to convert to PDF, as `html` or as a file in `input` (one of them), with the page's settings. The Standard engine converts it unless you ask for Chromium: it doesn't run JavaScript, so a page with a script element fails with a message that says to send `engine` `chromium`. Images, stylesheets and fonts the page links to are downloaded, and on the Standard engine a link that can't be downloaded fails the job with a message naming it.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public htmlToPdfWithHttpInfo(body: HTMLToPdfRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<HttpInfo<Job>> {
+        const _config = mergeConfiguration(this.configuration, _options);
+
+        const requestContextPromise = this.requestFactory.htmlToPdf(body, wait, idempotencyKey, _config);
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of _config.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of _config.middleware.reverse()) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.htmlToPdfWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     * Converts a page of HTML and CSS to PDF, with the page size, margins, header and footer you send. DocSpring's Standard engine converts it, which doesn't run JavaScript: a page with a script element fails. To fill a page in with data, make it an HTML template instead.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Convert HTML to a PDF
+     * @param body A page of HTML to convert to PDF, as `html` or as a file in `input` (one of them), with the page's settings. The Standard engine converts it unless you ask for Chromium: it doesn't run JavaScript, so a page with a script element fails with a message that says to send `engine` `chromium`. Images, stylesheets and fonts the page links to are downloaded, and on the Standard engine a link that can't be downloaded fails the job with a message naming it.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public htmlToPdf(body: HTMLToPdfRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<Job> {
+        return this.htmlToPdfWithHttpInfo(body, wait, idempotencyKey, _options).pipe(map((apiResponse: HttpInfo<Job>) => apiResponse.data));
+    }
+
+    /**
+     * Makes a PDF with one PNG or JPEG image on each page, in order.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Convert images to a PDF
+     * @param body The PNG and JPEG images, one per page, in order.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public imagesToPdfWithHttpInfo(body: ImagesToPdfRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<HttpInfo<Job>> {
+        const _config = mergeConfiguration(this.configuration, _options);
+
+        const requestContextPromise = this.requestFactory.imagesToPdf(body, wait, idempotencyKey, _config);
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of _config.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of _config.middleware.reverse()) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.imagesToPdfWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     * Makes a PDF with one PNG or JPEG image on each page, in order.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Convert images to a PDF
+     * @param body The PNG and JPEG images, one per page, in order.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public imagesToPdf(body: ImagesToPdfRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<Job> {
+        return this.imagesToPdfWithHttpInfo(body, wait, idempotencyKey, _options).pipe(map((apiResponse: HttpInfo<Job>) => apiResponse.data));
     }
 
     /**
@@ -2170,6 +2589,44 @@ export class ObservableClient {
      */
     public listFolders(parentFolderId?: string, limit?: number, cursor?: string, _options?: ConfigurationOptions): Observable<FolderList> {
         return this.listFoldersWithHttpInfo(parentFolderId, limit, cursor, _options).pipe(map((apiResponse: HttpInfo<FolderList>) => apiResponse.data));
+    }
+
+    /**
+     * Returns the jobs in your account, newest first, one page at a time. Filter them by tool with `operation`.
+     * List jobs
+     * @param [operation] Only list jobs that ran this tool.
+     * @param [limit] How many items to return (1-100, default 50).
+     * @param [cursor] The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one.
+     */
+    public listJobsWithHttpInfo(operation?: JobOperationFilter, limit?: number, cursor?: string, _options?: ConfigurationOptions): Observable<HttpInfo<JobList>> {
+        const _config = mergeConfiguration(this.configuration, _options);
+
+        const requestContextPromise = this.requestFactory.listJobs(operation, limit, cursor, _config);
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of _config.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of _config.middleware.reverse()) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.listJobsWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     * Returns the jobs in your account, newest first, one page at a time. Filter them by tool with `operation`.
+     * List jobs
+     * @param [operation] Only list jobs that ran this tool.
+     * @param [limit] How many items to return (1-100, default 50).
+     * @param [cursor] The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one.
+     */
+    public listJobs(operation?: JobOperationFilter, limit?: number, cursor?: string, _options?: ConfigurationOptions): Observable<JobList> {
+        return this.listJobsWithHttpInfo(operation, limit, cursor, _options).pipe(map((apiResponse: HttpInfo<JobList>) => apiResponse.data));
     }
 
     /**
@@ -2437,6 +2894,44 @@ export class ObservableClient {
     }
 
     /**
+     * Converts GitHub Flavored Markdown to PDF with DocSpring's stylesheet for Markdown, and your own CSS after it.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Convert Markdown to a PDF
+     * @param body Markdown to convert to PDF, as `markdown` or as a file in `input` (one of them), with the page's settings. GitHub Flavored Markdown: tables, task lists, strikethrough and raw HTML. DocSpring's stylesheet for Markdown styles it, and your `css` is added after it.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public markdownToPdfWithHttpInfo(body: MarkdownToPdfRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<HttpInfo<Job>> {
+        const _config = mergeConfiguration(this.configuration, _options);
+
+        const requestContextPromise = this.requestFactory.markdownToPdf(body, wait, idempotencyKey, _config);
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of _config.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of _config.middleware.reverse()) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.markdownToPdfWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     * Converts GitHub Flavored Markdown to PDF with DocSpring's stylesheet for Markdown, and your own CSS after it.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Convert Markdown to a PDF
+     * @param body Markdown to convert to PDF, as `markdown` or as a file in `input` (one of them), with the page's settings. GitHub Flavored Markdown: tables, task lists, strikethrough and raw HTML. DocSpring's stylesheet for Markdown styles it, and your `css` is added after it.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public markdownToPdf(body: MarkdownToPdfRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<Job> {
+        return this.markdownToPdfWithHttpInfo(body, wait, idempotencyKey, _options).pipe(map((apiResponse: HttpInfo<Job>) => apiResponse.data));
+    }
+
+    /**
      * Moves a folder into another folder, or to the root with `parent_folder_id: null`. Its templates and folders move with it. A folder can't move into itself or one of its own folders. 
      * Move a folder
      * @param folderId The folder's ID.
@@ -2513,7 +3008,7 @@ export class ObservableClient {
     }
 
     /**
-     * Opens a support ticket with the DocSpring team, for when you're blocked, got a wrong result or need an answer. A person on the team reads every ticket and replies on it. The reply is also emailed to the user the API token or connected app belongs to (`notifications.email`), and `watch_url` says when the ticket changes.  An AI agent asks its user before opening a ticket, showing them everything it would send, unless the user asked for the ticket (`source: user`). For something that only got in the way, send feedback instead. Every API token and connected app can open tickets, whatever its scopes. An account can open 20 tickets in 24 hours. 
+     * Opens a support ticket with the DocSpring team, for when you're blocked, got a wrong result or need an answer. A person on the team reads every ticket and replies on it. The reply is also emailed to the user the API token or connected app belongs to (`notifications.email`), and `watch_url` says when the ticket changes.  An AI agent asks its user before opening a ticket, showing them everything it would send, unless the user asked for the ticket (`source: user`). For something that only got in the way, send feedback instead. Every API token and connected app can open tickets, whatever its scopes. An account can open 20 tickets in 24 hours. Tokens and keys DocSpring recognises, and the values of a submission's `data` object, are removed from tickets and replies before they're stored. 
      * Open a support ticket
      * @param body A problem that blocks the user, a wrong result or a question for the DocSpring team. Never include secrets, credentials or your users' data.
      * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
@@ -2539,13 +3034,89 @@ export class ObservableClient {
     }
 
     /**
-     * Opens a support ticket with the DocSpring team, for when you're blocked, got a wrong result or need an answer. A person on the team reads every ticket and replies on it. The reply is also emailed to the user the API token or connected app belongs to (`notifications.email`), and `watch_url` says when the ticket changes.  An AI agent asks its user before opening a ticket, showing them everything it would send, unless the user asked for the ticket (`source: user`). For something that only got in the way, send feedback instead. Every API token and connected app can open tickets, whatever its scopes. An account can open 20 tickets in 24 hours. 
+     * Opens a support ticket with the DocSpring team, for when you're blocked, got a wrong result or need an answer. A person on the team reads every ticket and replies on it. The reply is also emailed to the user the API token or connected app belongs to (`notifications.email`), and `watch_url` says when the ticket changes.  An AI agent asks its user before opening a ticket, showing them everything it would send, unless the user asked for the ticket (`source: user`). For something that only got in the way, send feedback instead. Every API token and connected app can open tickets, whatever its scopes. An account can open 20 tickets in 24 hours. Tokens and keys DocSpring recognises, and the values of a submission's `data` object, are removed from tickets and replies before they're stored. 
      * Open a support ticket
      * @param body A problem that blocks the user, a wrong result or a question for the DocSpring team. Never include secrets, credentials or your users' data.
      * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
      */
     public openSupportTicket(body: OpenSupportTicketRequest, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<SupportTicket> {
         return this.openSupportTicketWithHttpInfo(body, idempotencyKey, _options).pipe(map((apiResponse: HttpInfo<SupportTicket>) => apiResponse.data));
+    }
+
+    /**
+     * Renders pages as PNG or JPEG images, one file per page, up to 100 pages a job. A submission's page images are free with POST /submissions/{submission_id}/generate_files.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Render PDF pages as images
+     * @param body The PDF, and how to render its pages. Each page becomes one image file, up to 100 pages a job. A submission's page images are free with POST /submissions/{submission_id}/generate_files.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public pdfToImagesWithHttpInfo(body: PDFToImagesRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<HttpInfo<Job>> {
+        const _config = mergeConfiguration(this.configuration, _options);
+
+        const requestContextPromise = this.requestFactory.pdfToImages(body, wait, idempotencyKey, _config);
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of _config.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of _config.middleware.reverse()) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.pdfToImagesWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     * Renders pages as PNG or JPEG images, one file per page, up to 100 pages a job. A submission's page images are free with POST /submissions/{submission_id}/generate_files.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Render PDF pages as images
+     * @param body The PDF, and how to render its pages. Each page becomes one image file, up to 100 pages a job. A submission's page images are free with POST /submissions/{submission_id}/generate_files.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public pdfToImages(body: PDFToImagesRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<Job> {
+        return this.pdfToImagesWithHttpInfo(body, wait, idempotencyKey, _options).pipe(map((apiResponse: HttpInfo<Job>) => apiResponse.data));
+    }
+
+    /**
+     * Extracts a PDF's text into a .txt file, in reading order. Scanned pages have no text (there's no OCR yet).  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Extract text from a PDF
+     * @param body The PDF whose text to extract into a .txt file. Scanned pages have no text (there's no OCR yet).
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public pdfToTextWithHttpInfo(body: PDFToTextRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<HttpInfo<Job>> {
+        const _config = mergeConfiguration(this.configuration, _options);
+
+        const requestContextPromise = this.requestFactory.pdfToText(body, wait, idempotencyKey, _config);
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of _config.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of _config.middleware.reverse()) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.pdfToTextWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     * Extracts a PDF's text into a .txt file, in reading order. Scanned pages have no text (there's no OCR yet).  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Extract text from a PDF
+     * @param body The PDF whose text to extract into a .txt file. Scanned pages have no text (there's no OCR yet).
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public pdfToText(body: PDFToTextRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<Job> {
+        return this.pdfToTextWithHttpInfo(body, wait, idempotencyKey, _options).pipe(map((apiResponse: HttpInfo<Job>) => apiResponse.data));
     }
 
     /**
@@ -2777,6 +3348,44 @@ export class ObservableClient {
     }
 
     /**
+     * Turns pages by 90, 180 or 270 degrees, added to each page's own rotation.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Rotate pages
+     * @param body The PDF, and the pages to rotate.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public rotatePagesWithHttpInfo(body: RotatePagesRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<HttpInfo<Job>> {
+        const _config = mergeConfiguration(this.configuration, _options);
+
+        const requestContextPromise = this.requestFactory.rotatePages(body, wait, idempotencyKey, _config);
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of _config.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of _config.middleware.reverse()) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.rotatePagesWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     * Turns pages by 90, 180 or 270 degrees, added to each page's own rotation.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Rotate pages
+     * @param body The PDF, and the pages to rotate.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public rotatePages(body: RotatePagesRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<Job> {
+        return this.rotatePagesWithHttpInfo(body, wait, idempotencyKey, _options).pipe(map((apiResponse: HttpInfo<Job>) => apiResponse.data));
+    }
+
+    /**
      * Sends the account email action's email to the API token's user only, as it would go for one template it sends for, with each field shown as its name in brackets, so you can check how it looks. When the email action attaches its files and that template is a PDF template, the test attaches the template's blank PDF. It isn't recorded on any submission. 
      * Send a test email for an account email action
      * @param emailActionId The account email action's ID.
@@ -2853,7 +3462,7 @@ export class ObservableClient {
     }
 
     /**
-     * Tells the DocSpring team about something that got in the way while the work still got done: a confusing error, a missing feature, wrong documentation, a bug you worked around, or an idea. For AI agents as much as people: an agent sends it without asking its user, at most once per distinct problem, and tells them afterwards.  Nobody replies to feedback, and it can't be read back. When you're blocked or need an answer, open a support ticket instead. Every API token and connected app can send feedback, whatever its scopes. An account can send 50 pieces of feedback in 24 hours. 
+     * Tells the DocSpring team about something that got in the way while the work still got done: a confusing error, a missing feature, wrong documentation, a bug you worked around, or an idea. For AI agents as much as people: an agent sends it without asking its user, at most once per distinct problem, and tells them afterwards.  Nobody replies to feedback, and it can't be read back. When you're blocked or need an answer, open a support ticket instead. Every API token and connected app can send feedback, whatever its scopes. An account can send 50 pieces of feedback in 24 hours. Tokens and keys DocSpring recognises, and the values of a submission's `data` object, are removed before it's stored. 
      * Send feedback
      * @param body Something about DocSpring that got in the way while the work still got done. Never include secrets, credentials or your users' data.
      * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
@@ -2879,13 +3488,51 @@ export class ObservableClient {
     }
 
     /**
-     * Tells the DocSpring team about something that got in the way while the work still got done: a confusing error, a missing feature, wrong documentation, a bug you worked around, or an idea. For AI agents as much as people: an agent sends it without asking its user, at most once per distinct problem, and tells them afterwards.  Nobody replies to feedback, and it can't be read back. When you're blocked or need an answer, open a support ticket instead. Every API token and connected app can send feedback, whatever its scopes. An account can send 50 pieces of feedback in 24 hours. 
+     * Tells the DocSpring team about something that got in the way while the work still got done: a confusing error, a missing feature, wrong documentation, a bug you worked around, or an idea. For AI agents as much as people: an agent sends it without asking its user, at most once per distinct problem, and tells them afterwards.  Nobody replies to feedback, and it can't be read back. When you're blocked or need an answer, open a support ticket instead. Every API token and connected app can send feedback, whatever its scopes. An account can send 50 pieces of feedback in 24 hours. Tokens and keys DocSpring recognises, and the values of a submission's `data` object, are removed before it's stored. 
      * Send feedback
      * @param body Something about DocSpring that got in the way while the work still got done. Never include secrets, credentials or your users' data.
      * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
      */
     public sendSupportFeedback(body: SendSupportFeedbackRequest, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<SupportFeedback> {
         return this.sendSupportFeedbackWithHttpInfo(body, idempotencyKey, _options).pipe(map((apiResponse: HttpInfo<SupportFeedback>) => apiResponse.data));
+    }
+
+    /**
+     * Splits a PDF into a file per page, a file every few pages (`pages_per_file`), or a file per range (`ranges`).  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Split a PDF
+     * @param body The PDF to split, and where to split it. A job makes at most 100 files.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public splitPdfWithHttpInfo(body: SplitPdfRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<HttpInfo<Job>> {
+        const _config = mergeConfiguration(this.configuration, _options);
+
+        const requestContextPromise = this.requestFactory.splitPdf(body, wait, idempotencyKey, _config);
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of _config.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of _config.middleware.reverse()) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.splitPdfWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     * Splits a PDF into a file per page, a file every few pages (`pages_per_file`), or a file per range (`ranges`).  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Split a PDF
+     * @param body The PDF to split, and where to split it. A job makes at most 100 files.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public splitPdf(body: SplitPdfRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<Job> {
+        return this.splitPdfWithHttpInfo(body, wait, idempotencyKey, _options).pipe(map((apiResponse: HttpInfo<Job>) => apiResponse.data));
     }
 
     /**
@@ -3408,6 +4055,44 @@ export class ObservableClient {
      */
     public verifyEmailDomain(emailDomainId: string, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<EmailDomain> {
         return this.verifyEmailDomainWithHttpInfo(emailDomainId, idempotencyKey, _options).pipe(map((apiResponse: HttpInfo<EmailDomain>) => apiResponse.data));
+    }
+
+    /**
+     * Puts text across the pages, such as CONFIDENTIAL, over or under their content.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Watermark a PDF
+     * @param body The PDF, and the text to put across its pages.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public watermarkPdfWithHttpInfo(body: WatermarkPdfRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<HttpInfo<Job>> {
+        const _config = mergeConfiguration(this.configuration, _options);
+
+        const requestContextPromise = this.requestFactory.watermarkPdf(body, wait, idempotencyKey, _config);
+        // build promise chain
+        let middlewarePreObservable = from<RequestContext>(requestContextPromise);
+        for (const middleware of _config.middleware) {
+            middlewarePreObservable = middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => middleware.pre(ctx)));
+        }
+
+        return middlewarePreObservable.pipe(mergeMap((ctx: RequestContext) => _config.httpApi.send(ctx))).
+            pipe(mergeMap((response: ResponseContext) => {
+                let middlewarePostObservable = of(response);
+                for (const middleware of _config.middleware.reverse()) {
+                    middlewarePostObservable = middlewarePostObservable.pipe(mergeMap((rsp: ResponseContext) => middleware.post(rsp)));
+                }
+                return middlewarePostObservable.pipe(map((rsp: ResponseContext) => this.responseProcessor.watermarkPdfWithHttpInfo(rsp)));
+            }));
+    }
+
+    /**
+     * Puts text across the pages, such as CONFIDENTIAL, over or under their content.  Returns a job. The tool runs in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /jobs/{job_id} until `state` isn't `pending`. The job's files are kept for a day after it finishes, unless you set `expires_in`. 
+     * Watermark a PDF
+     * @param body The PDF, and the text to put across its pages.
+     * @param [wait] Wait until the job has run before responding. Default true on sync.api hosts.
+     * @param [idempotencyKey] A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public watermarkPdf(body: WatermarkPdfRequest, wait?: boolean, idempotencyKey?: string, _options?: ConfigurationOptions): Observable<Job> {
+        return this.watermarkPdfWithHttpInfo(body, wait, idempotencyKey, _options).pipe(map((apiResponse: HttpInfo<Job>) => apiResponse.data));
     }
 
 }

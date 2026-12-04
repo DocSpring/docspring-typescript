@@ -45,7 +45,7 @@ export class TemplateDocument {
     */
     'field_reimport_state': FieldReimportState | (string & {});
     /**
-    * Each page's width and height in PDF points. Null until the PDF has been processed.
+    * The width and height in PDF points of each page of the PDF, in the PDF's own order: with a `page_list`, page 1 of the generated PDFs is the page `page_list.pages[0]` names. Null until the PDF has been processed.
     */
     'page_dimensions': Array<Array<number>> | null;
     /**

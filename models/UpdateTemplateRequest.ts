@@ -21,6 +21,8 @@ import { TemplateDefaultsInput } from '../models/TemplateDefaultsInput';
 import { TemplateFieldDependencyInput } from '../models/TemplateFieldDependencyInput';
 import { TemplateFormMode } from '../models/TemplateFormMode';
 import { TemplateFormSectionInput } from '../models/TemplateFormSectionInput';
+import { TemplateHTMLEngine } from '../models/TemplateHTMLEngine';
+import { TemplatePageListInput } from '../models/TemplatePageListInput';
 import { TemplateSignerRoleInput } from '../models/TemplateSignerRoleInput';
 import { HttpFile } from '../http/http';
 
@@ -48,6 +50,10 @@ export class UpdateTemplateRequest {
     * A locked template can't be changed or deleted until it's unlocked (`locked` can always be changed).
     */
     'locked'?: boolean;
+    /**
+    * A PDF template's pages in the order its generated PDFs have them, when they've been reordered or deleted, or blank pages added (the Pages tab in the template editor). Null when generated PDFs have the PDF's pages in order, and for other templates. Setting it to null puts the PDF's pages back in order and removes the blank pages. Replacing the PDF resets it. Fields stay on their pages: a deleted page's fields are kept, and left out of the template's fields, its schema and generated PDFs until the page is back. A blank page with fields can be deleted (left out of `pages`), but not removed from `blank_pages`.
+    */
+    'page_list'?: TemplatePageListInput | null;
     /**
     * Print the submission ID in the footer of each page of PDFs signed through signature requests.
     */
@@ -233,9 +239,17 @@ export class UpdateTemplateRequest {
     */
     'html_engine_options'?: HtmlEngineOptionsInput | null;
     /**
-    * Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `<` or `&` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1, default to false, which prints every value as HTML. Null for other templates.
+    * Whether an HTML template HTML-escapes the values it prints. When true, `{{ value }}` prints a value as text, so a `<` or `&` in it is printed as that character, and `{{ value | raw }}` prints a value as HTML. New HTML templates default to true. Templates created before October 2026, or with API v1 (except Markdown templates), default to false, which prints every value as HTML. Null for other templates.
     */
     'html_escape_data'?: boolean;
+    /**
+    * Whether an HTML template's `html` is Markdown: GitHub Flavored Markdown, which can also hold HTML. DocSpring renders its Liquid, then converts it to HTML, and values it prints are never read as Markdown. The header and footer HTML stay HTML. A Markdown template created without `scss` gets DocSpring's Markdown stylesheet. Defaults to false. Null for other templates.
+    */
+    'markdown'?: boolean;
+    /**
+    * What renders an HTML template's PDFs: `standard` (DocSpring's own renderer, much faster, and its previews follow your changes in the template editor) or `chromium` (headless Chrome, for JavaScript and the CSS that `standard` doesn't support). New HTML templates use your account's default for new templates of their kind, Markdown or not (`standard` unless your account chose `chromium`). Null for other templates.
+    */
+    'html_engine'?: TemplateHTMLEngine;
     /**
     * A page design's layout: its page setup, its sections and the elements placed in them, in the Page Designer layout format (https://docspring.com/docs/page-designer/layout-format/). Its JSON Schema is at https://docspring.com/schemas/page-designer/layout.v1.json. Null for other templates. Setting it replaces the whole layout, and DocSpring adds a field for each value it reads. Left out when a page design is created, it starts with an empty page.
     */
@@ -282,6 +296,12 @@ export class UpdateTemplateRequest {
             "name": "locked",
             "baseName": "locked",
             "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "page_list",
+            "baseName": "page_list",
+            "type": "TemplatePageListInput",
             "format": ""
         },
         {
@@ -564,6 +584,18 @@ export class UpdateTemplateRequest {
             "name": "html_escape_data",
             "baseName": "html_escape_data",
             "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "markdown",
+            "baseName": "markdown",
+            "type": "boolean",
+            "format": ""
+        },
+        {
+            "name": "html_engine",
+            "baseName": "html_engine",
+            "type": "TemplateHTMLEngine",
             "format": ""
         },
         {
