@@ -23,6 +23,7 @@ import { CombinedPdfState } from '../models/CombinedPdfState';
 import { CompressPdfRequest } from '../models/CompressPdfRequest';
 import { CopyTemplateRequest } from '../models/CopyTemplateRequest';
 import { CreateAccountEmailActionRequest } from '../models/CreateAccountEmailActionRequest';
+import { CreateAccountSlackNotificationRequest } from '../models/CreateAccountSlackNotificationRequest';
 import { CreateCombinedPdfRequest } from '../models/CreateCombinedPdfRequest';
 import { CreateCustomFileFromUploadRequest } from '../models/CreateCustomFileFromUploadRequest';
 import { CreateEmailActionRequest } from '../models/CreateEmailActionRequest';
@@ -30,6 +31,7 @@ import { CreateEmailDomainRequest } from '../models/CreateEmailDomainRequest';
 import { CreateFolderRequest } from '../models/CreateFolderRequest';
 import { CreateSignatureRequestEventRequest } from '../models/CreateSignatureRequestEventRequest';
 import { CreateSignatureRequestTokenRequest } from '../models/CreateSignatureRequestTokenRequest';
+import { CreateSlackNotificationRequest } from '../models/CreateSlackNotificationRequest';
 import { CreateSubmissionBatchRequest } from '../models/CreateSubmissionBatchRequest';
 import { CreateSubmissionRequest } from '../models/CreateSubmissionRequest';
 import { CreateTemplatePreviewRequest } from '../models/CreateTemplatePreviewRequest';
@@ -157,6 +159,13 @@ import { SignatureRequestState } from '../models/SignatureRequestState';
 import { SignatureRequestToken } from '../models/SignatureRequestToken';
 import { SignatureRequestTokenType } from '../models/SignatureRequestTokenType';
 import { SigningOrder } from '../models/SigningOrder';
+import { SlackNotification } from '../models/SlackNotification';
+import { SlackNotificationCustomization } from '../models/SlackNotificationCustomization';
+import { SlackNotificationEvent } from '../models/SlackNotificationEvent';
+import { SlackNotificationList } from '../models/SlackNotificationList';
+import { SlackNotificationSetting } from '../models/SlackNotificationSetting';
+import { SlackNotificationSubmissionType } from '../models/SlackNotificationSubmissionType';
+import { SlackNotificationTestMessage } from '../models/SlackNotificationTestMessage';
 import { SplitPdfRequest } from '../models/SplitPdfRequest';
 import { StringConditionType } from '../models/StringConditionType';
 import { Submission } from '../models/Submission';
@@ -248,9 +257,12 @@ import { TextOverflow } from '../models/TextOverflow';
 import { TextVerticalAlignment } from '../models/TextVerticalAlignment';
 import { Typeface } from '../models/Typeface';
 import { UpdateAccountEmailActionRequest } from '../models/UpdateAccountEmailActionRequest';
+import { UpdateAccountSlackNotificationRequest } from '../models/UpdateAccountSlackNotificationRequest';
 import { UpdateEmailActionCustomizationRequest } from '../models/UpdateEmailActionCustomizationRequest';
 import { UpdateEmailActionRequest } from '../models/UpdateEmailActionRequest';
 import { UpdateSignatureRequestRequest } from '../models/UpdateSignatureRequestRequest';
+import { UpdateSlackNotificationCustomizationRequest } from '../models/UpdateSlackNotificationCustomizationRequest';
+import { UpdateSlackNotificationRequest } from '../models/UpdateSlackNotificationRequest';
 import { UpdateTemplateDocumentRequest } from '../models/UpdateTemplateDocumentRequest';
 import { UpdateTemplateFieldsRequest } from '../models/UpdateTemplateFieldsRequest';
 import { UpdateTemplateRequest } from '../models/UpdateTemplateRequest';
@@ -402,6 +414,22 @@ export interface ClientCreateAccountEmailActionRequest {
     idempotencyKey?: string
 }
 
+export interface ClientCreateAccountSlackNotificationRequest {
+    /**
+     * The account Slack notification to create. Properties left out get their defaults, and it posts for every template unless it lists `template_ids` or `folder_ids`.
+     * @type CreateAccountSlackNotificationRequest
+     * @memberof ClientcreateAccountSlackNotification
+     */
+    body: CreateAccountSlackNotificationRequest
+    /**
+     * A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientcreateAccountSlackNotification
+     */
+    idempotencyKey?: string
+}
+
 export interface ClientCreateCombinedPdfRequest {
     /**
      * The PDFs to merge, and the combined PDF's settings.
@@ -538,6 +566,29 @@ export interface ClientCreateSignatureRequestTokenRequest {
      * Defaults to: undefined
      * @type string
      * @memberof ClientcreateSignatureRequestToken
+     */
+    idempotencyKey?: string
+}
+
+export interface ClientCreateSlackNotificationRequest {
+    /**
+     * The template's ID.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientcreateSlackNotification
+     */
+    templateId: string
+    /**
+     * The Slack notification to create. Properties left out get their defaults.
+     * @type CreateSlackNotificationRequest
+     * @memberof ClientcreateSlackNotification
+     */
+    body: CreateSlackNotificationRequest
+    /**
+     * A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientcreateSlackNotification
      */
     idempotencyKey?: string
 }
@@ -711,6 +762,23 @@ export interface ClientDeleteAccountEmailActionRequest {
     idempotencyKey?: string
 }
 
+export interface ClientDeleteAccountSlackNotificationRequest {
+    /**
+     * The account Slack notification's ID.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientdeleteAccountSlackNotification
+     */
+    slackNotificationId: string
+    /**
+     * A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientdeleteAccountSlackNotification
+     */
+    idempotencyKey?: string
+}
+
 export interface ClientDeleteCustomFileRequest {
     /**
      * The custom file's ID.
@@ -823,6 +891,54 @@ export interface ClientDeleteJobRequest {
      * Defaults to: undefined
      * @type string
      * @memberof ClientdeleteJob
+     */
+    idempotencyKey?: string
+}
+
+export interface ClientDeleteSlackNotificationRequest {
+    /**
+     * The template's ID.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientdeleteSlackNotification
+     */
+    templateId: string
+    /**
+     * The Slack notification's ID.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientdeleteSlackNotification
+     */
+    slackNotificationId: string
+    /**
+     * A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientdeleteSlackNotification
+     */
+    idempotencyKey?: string
+}
+
+export interface ClientDeleteSlackNotificationCustomizationRequest {
+    /**
+     * The template's ID.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientdeleteSlackNotificationCustomization
+     */
+    templateId: string
+    /**
+     * The ID of one of your account's Slack notifications that posts for the template.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientdeleteSlackNotificationCustomization
+     */
+    slackNotificationId: string
+    /**
+     * A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientdeleteSlackNotificationCustomization
      */
     idempotencyKey?: string
 }
@@ -1028,6 +1144,16 @@ export interface ClientGetAccountEmailActionRequest {
     emailActionId: string
 }
 
+export interface ClientGetAccountSlackNotificationRequest {
+    /**
+     * The account Slack notification's ID.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientgetAccountSlackNotification
+     */
+    slackNotificationId: string
+}
+
 export interface ClientGetCombinedPdfRequest {
     /**
      * The combined PDF's ID.
@@ -1106,6 +1232,23 @@ export interface ClientGetSignatureRequestRequest {
      * @memberof ClientgetSignatureRequest
      */
     signatureRequestId: string
+}
+
+export interface ClientGetSlackNotificationRequest {
+    /**
+     * The template's ID.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientgetSlackNotification
+     */
+    templateId: string
+    /**
+     * The Slack notification's ID.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientgetSlackNotification
+     */
+    slackNotificationId: string
 }
 
 export interface ClientGetSubmissionRequest {
@@ -1351,6 +1494,23 @@ export interface ClientListAccountEmailActionsRequest {
     cursor?: string
 }
 
+export interface ClientListAccountSlackNotificationsRequest {
+    /**
+     * How many items to return (1-100, default 50).
+     * Defaults to: 50
+     * @type number
+     * @memberof ClientlistAccountSlackNotifications
+     */
+    limit?: number
+    /**
+     * The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientlistAccountSlackNotifications
+     */
+    cursor?: string
+}
+
 export interface ClientListCombinedPdfsRequest {
     /**
      * How many items to return (1-100, default 50).
@@ -1470,6 +1630,30 @@ export interface ClientListJobsRequest {
      * Defaults to: undefined
      * @type string
      * @memberof ClientlistJobs
+     */
+    cursor?: string
+}
+
+export interface ClientListSlackNotificationsRequest {
+    /**
+     * The template's ID.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientlistSlackNotifications
+     */
+    templateId: string
+    /**
+     * How many items to return (1-100, default 50).
+     * Defaults to: 50
+     * @type number
+     * @memberof ClientlistSlackNotifications
+     */
+    limit?: number
+    /**
+     * The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientlistSlackNotifications
      */
     cursor?: string
 }
@@ -2059,6 +2243,23 @@ export interface ClientSendAccountEmailActionTestEmailRequest {
     idempotencyKey?: string
 }
 
+export interface ClientSendAccountSlackNotificationTestMessageRequest {
+    /**
+     * The account Slack notification's ID.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientsendAccountSlackNotificationTestMessage
+     */
+    slackNotificationId: string
+    /**
+     * A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientsendAccountSlackNotificationTestMessage
+     */
+    idempotencyKey?: string
+}
+
 export interface ClientSendEmailActionTestEmailRequest {
     /**
      * The template's ID.
@@ -2079,6 +2280,30 @@ export interface ClientSendEmailActionTestEmailRequest {
      * Defaults to: undefined
      * @type string
      * @memberof ClientsendEmailActionTestEmail
+     */
+    idempotencyKey?: string
+}
+
+export interface ClientSendSlackNotificationTestMessageRequest {
+    /**
+     * The template's ID.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientsendSlackNotificationTestMessage
+     */
+    templateId: string
+    /**
+     * The Slack notification's ID.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientsendSlackNotificationTestMessage
+     */
+    slackNotificationId: string
+    /**
+     * A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientsendSlackNotificationTestMessage
      */
     idempotencyKey?: string
 }
@@ -2144,6 +2369,29 @@ export interface ClientUpdateAccountEmailActionRequest {
      * Defaults to: undefined
      * @type string
      * @memberof ClientupdateAccountEmailAction
+     */
+    idempotencyKey?: string
+}
+
+export interface ClientUpdateAccountSlackNotificationRequest {
+    /**
+     * The account Slack notification's ID.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientupdateAccountSlackNotification
+     */
+    slackNotificationId: string
+    /**
+     * The settings to change. Properties left out keep their values.
+     * @type UpdateAccountSlackNotificationRequest
+     * @memberof ClientupdateAccountSlackNotification
+     */
+    body: UpdateAccountSlackNotificationRequest
+    /**
+     * A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientupdateAccountSlackNotification
      */
     idempotencyKey?: string
 }
@@ -2227,6 +2475,66 @@ export interface ClientUpdateSignatureRequestRequest {
      * Defaults to: undefined
      * @type string
      * @memberof ClientupdateSignatureRequest
+     */
+    idempotencyKey?: string
+}
+
+export interface ClientUpdateSlackNotificationRequest {
+    /**
+     * The template's ID.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientupdateSlackNotification
+     */
+    templateId: string
+    /**
+     * The Slack notification's ID.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientupdateSlackNotification
+     */
+    slackNotificationId: string
+    /**
+     * The settings to change. Properties left out keep their values.
+     * @type UpdateSlackNotificationRequest
+     * @memberof ClientupdateSlackNotification
+     */
+    body: UpdateSlackNotificationRequest
+    /**
+     * A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientupdateSlackNotification
+     */
+    idempotencyKey?: string
+}
+
+export interface ClientUpdateSlackNotificationCustomizationRequest {
+    /**
+     * The template's ID.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientupdateSlackNotificationCustomization
+     */
+    templateId: string
+    /**
+     * The ID of one of your account's Slack notifications that posts for the template.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientupdateSlackNotificationCustomization
+     */
+    slackNotificationId: string
+    /**
+     * The template's changes to the account Slack notification, replacing any it had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification. `enabled: false` stops it posting for this template; left out, it posts.
+     * @type UpdateSlackNotificationCustomizationRequest
+     * @memberof ClientupdateSlackNotificationCustomization
+     */
+    body: UpdateSlackNotificationCustomizationRequest
+    /**
+     * A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     * Defaults to: undefined
+     * @type string
+     * @memberof ClientupdateSlackNotificationCustomization
      */
     idempotencyKey?: string
 }
@@ -2662,6 +2970,24 @@ export class ObjectClient {
     }
 
     /**
+     * Adds a Slack notification to your account. It posts a message to `webhook_url` for each of its `events`, for every template, or only for the templates in `template_ids` and the templates in the folders in `folder_ids` (and the folders inside them). Each template can turn it off or change its settings for that template only (`PUT /templates/{template_id}/slack_notifications/{slack_notification_id}/customization`). Create an incoming webhook URL in Slack for the channel, or choose the channel with Add to Slack in the dashboard. 
+     * Create an account Slack notification
+     * @param param the request object
+     */
+    public createAccountSlackNotificationWithHttpInfo(param: ClientCreateAccountSlackNotificationRequest, options?: ConfigurationOptions): Promise<HttpInfo<SlackNotification>> {
+        return this.api.createAccountSlackNotificationWithHttpInfo(param.body, param.idempotencyKey,  options).toPromise();
+    }
+
+    /**
+     * Adds a Slack notification to your account. It posts a message to `webhook_url` for each of its `events`, for every template, or only for the templates in `template_ids` and the templates in the folders in `folder_ids` (and the folders inside them). Each template can turn it off or change its settings for that template only (`PUT /templates/{template_id}/slack_notifications/{slack_notification_id}/customization`). Create an incoming webhook URL in Slack for the channel, or choose the channel with Add to Slack in the dashboard. 
+     * Create an account Slack notification
+     * @param param the request object
+     */
+    public createAccountSlackNotification(param: ClientCreateAccountSlackNotificationRequest, options?: ConfigurationOptions): Promise<SlackNotification> {
+        return this.api.createAccountSlackNotification(param.body, param.idempotencyKey,  options).toPromise();
+    }
+
+    /**
      * Merges PDFs into one: submissions, other combined PDFs, templates, custom files (POST /custom_files) and PDFs from URLs, in the order of `source_pdfs`. The PDF is generated in the background: on sync.api hosts the request waits for it (unless you pass `wait=false`), otherwise poll GET /combined_pdfs/{combined_pdf_id} until `state` isn't `pending`.  A template source merges the template's processed PDF by default: the PDF submissions are filled in on, decrypted and with its form fields removed. Pass `processed: false` to merge the PDF as it was uploaded. 
      * Combine PDFs
      * @param param the request object
@@ -2785,6 +3111,24 @@ export class ObjectClient {
      */
     public createSignatureRequestToken(param: ClientCreateSignatureRequestTokenRequest, options?: ConfigurationOptions): Promise<SignatureRequestToken> {
         return this.api.createSignatureRequestToken(param.signatureRequestId, param.body, param.idempotencyKey,  options).toPromise();
+    }
+
+    /**
+     * Adds a Slack notification to a template's draft. From then on, it posts a message to `webhook_url` for each of its `events`: a document that's generated, a submission that fails, or a signature request that's sent, opened, signed or declined. Each event has a default message, and `messages` replaces any of them with your own. Create an incoming webhook URL in Slack for the channel. To post for many templates, create an account Slack notification instead (`POST /slack_notifications`). 
+     * Create a Slack notification
+     * @param param the request object
+     */
+    public createSlackNotificationWithHttpInfo(param: ClientCreateSlackNotificationRequest, options?: ConfigurationOptions): Promise<HttpInfo<SlackNotification>> {
+        return this.api.createSlackNotificationWithHttpInfo(param.templateId, param.body, param.idempotencyKey,  options).toPromise();
+    }
+
+    /**
+     * Adds a Slack notification to a template's draft. From then on, it posts a message to `webhook_url` for each of its `events`: a document that's generated, a submission that fails, or a signature request that's sent, opened, signed or declined. Each event has a default message, and `messages` replaces any of them with your own. Create an incoming webhook URL in Slack for the channel. To post for many templates, create an account Slack notification instead (`POST /slack_notifications`). 
+     * Create a Slack notification
+     * @param param the request object
+     */
+    public createSlackNotification(param: ClientCreateSlackNotificationRequest, options?: ConfigurationOptions): Promise<SlackNotification> {
+        return this.api.createSlackNotification(param.templateId, param.body, param.idempotencyKey,  options).toPromise();
     }
 
     /**
@@ -2914,6 +3258,24 @@ export class ObjectClient {
     }
 
     /**
+     * Deletes one of your account's Slack notifications, with every template's customization of it. Messages it has already queued aren't posted. Submissions keep the record of the messages it posted. 
+     * Delete an account Slack notification
+     * @param param the request object
+     */
+    public deleteAccountSlackNotificationWithHttpInfo(param: ClientDeleteAccountSlackNotificationRequest, options?: ConfigurationOptions): Promise<HttpInfo<SlackNotification>> {
+        return this.api.deleteAccountSlackNotificationWithHttpInfo(param.slackNotificationId, param.idempotencyKey,  options).toPromise();
+    }
+
+    /**
+     * Deletes one of your account's Slack notifications, with every template's customization of it. Messages it has already queued aren't posted. Submissions keep the record of the messages it posted. 
+     * Delete an account Slack notification
+     * @param param the request object
+     */
+    public deleteAccountSlackNotification(param: ClientDeleteAccountSlackNotificationRequest, options?: ConfigurationOptions): Promise<SlackNotification> {
+        return this.api.deleteAccountSlackNotification(param.slackNotificationId, param.idempotencyKey,  options).toPromise();
+    }
+
+    /**
      * Deletes a custom file and returns it. Use a live API token: test tokens can't delete custom files. 
      * Delete a custom file
      * @param param the request object
@@ -3019,6 +3381,42 @@ export class ObjectClient {
      */
     public deleteJob(param: ClientDeleteJobRequest, options?: ConfigurationOptions): Promise<Job> {
         return this.api.deleteJob(param.jobId, param.idempotencyKey,  options).toPromise();
+    }
+
+    /**
+     * Deletes a Slack notification. Messages it has already queued aren't posted. Submissions keep the record of the messages it posted. 
+     * Delete a Slack notification
+     * @param param the request object
+     */
+    public deleteSlackNotificationWithHttpInfo(param: ClientDeleteSlackNotificationRequest, options?: ConfigurationOptions): Promise<HttpInfo<SlackNotification>> {
+        return this.api.deleteSlackNotificationWithHttpInfo(param.templateId, param.slackNotificationId, param.idempotencyKey,  options).toPromise();
+    }
+
+    /**
+     * Deletes a Slack notification. Messages it has already queued aren't posted. Submissions keep the record of the messages it posted. 
+     * Delete a Slack notification
+     * @param param the request object
+     */
+    public deleteSlackNotification(param: ClientDeleteSlackNotificationRequest, options?: ConfigurationOptions): Promise<SlackNotification> {
+        return this.api.deleteSlackNotification(param.templateId, param.slackNotificationId, param.idempotencyKey,  options).toPromise();
+    }
+
+    /**
+     * Removes the template's changes to one of your account's Slack notifications: it posts for this template as it is, and again if the template had turned it off. 
+     * Reset an account Slack notification's customization
+     * @param param the request object
+     */
+    public deleteSlackNotificationCustomizationWithHttpInfo(param: ClientDeleteSlackNotificationCustomizationRequest, options?: ConfigurationOptions): Promise<HttpInfo<SlackNotification>> {
+        return this.api.deleteSlackNotificationCustomizationWithHttpInfo(param.templateId, param.slackNotificationId, param.idempotencyKey,  options).toPromise();
+    }
+
+    /**
+     * Removes the template's changes to one of your account's Slack notifications: it posts for this template as it is, and again if the template had turned it off. 
+     * Reset an account Slack notification's customization
+     * @param param the request object
+     */
+    public deleteSlackNotificationCustomization(param: ClientDeleteSlackNotificationCustomizationRequest, options?: ConfigurationOptions): Promise<SlackNotification> {
+        return this.api.deleteSlackNotificationCustomization(param.templateId, param.slackNotificationId, param.idempotencyKey,  options).toPromise();
     }
 
     /**
@@ -3202,6 +3600,24 @@ export class ObjectClient {
     }
 
     /**
+     * Returns one of your account's Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+     * Get an account Slack notification
+     * @param param the request object
+     */
+    public getAccountSlackNotificationWithHttpInfo(param: ClientGetAccountSlackNotificationRequest, options?: ConfigurationOptions): Promise<HttpInfo<SlackNotification>> {
+        return this.api.getAccountSlackNotificationWithHttpInfo(param.slackNotificationId,  options).toPromise();
+    }
+
+    /**
+     * Returns one of your account's Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+     * Get an account Slack notification
+     * @param param the request object
+     */
+    public getAccountSlackNotification(param: ClientGetAccountSlackNotificationRequest, options?: ConfigurationOptions): Promise<SlackNotification> {
+        return this.api.getAccountSlackNotification(param.slackNotificationId,  options).toPromise();
+    }
+
+    /**
      * Returns a combined PDF, with a temporary link to download it once it has been generated.
      * Get a combined PDF
      * @param param the request object
@@ -3343,6 +3759,24 @@ export class ObjectClient {
      */
     public getSignatureRequest(param: ClientGetSignatureRequestRequest, options?: ConfigurationOptions): Promise<SignatureRequest> {
         return this.api.getSignatureRequest(param.signatureRequestId,  options).toPromise();
+    }
+
+    /**
+     * Returns one of a template's Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+     * Get a Slack notification
+     * @param param the request object
+     */
+    public getSlackNotificationWithHttpInfo(param: ClientGetSlackNotificationRequest, options?: ConfigurationOptions): Promise<HttpInfo<SlackNotification>> {
+        return this.api.getSlackNotificationWithHttpInfo(param.templateId, param.slackNotificationId,  options).toPromise();
+    }
+
+    /**
+     * Returns one of a template's Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+     * Get a Slack notification
+     * @param param the request object
+     */
+    public getSlackNotification(param: ClientGetSlackNotificationRequest, options?: ConfigurationOptions): Promise<SlackNotification> {
+        return this.api.getSlackNotification(param.templateId, param.slackNotificationId,  options).toPromise();
     }
 
     /**
@@ -3598,6 +4032,24 @@ export class ObjectClient {
     }
 
     /**
+     * Returns your account's Slack notifications, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists, for every template or for the templates and folders it lists. A template's own Slack notifications are listed with the template (`GET /templates/{template_id}/slack_notifications`). A Slack notification's webhook URL is never returned. 
+     * List account Slack notifications
+     * @param param the request object
+     */
+    public listAccountSlackNotificationsWithHttpInfo(param: ClientListAccountSlackNotificationsRequest = {}, options?: ConfigurationOptions): Promise<HttpInfo<SlackNotificationList>> {
+        return this.api.listAccountSlackNotificationsWithHttpInfo(param.limit, param.cursor,  options).toPromise();
+    }
+
+    /**
+     * Returns your account's Slack notifications, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists, for every template or for the templates and folders it lists. A template's own Slack notifications are listed with the template (`GET /templates/{template_id}/slack_notifications`). A Slack notification's webhook URL is never returned. 
+     * List account Slack notifications
+     * @param param the request object
+     */
+    public listAccountSlackNotifications(param: ClientListAccountSlackNotificationsRequest = {}, options?: ConfigurationOptions): Promise<SlackNotificationList> {
+        return this.api.listAccountSlackNotifications(param.limit, param.cursor,  options).toPromise();
+    }
+
+    /**
      * Returns the combined PDFs in your account, newest first, one page at a time.
      * List combined PDFs
      * @param param the request object
@@ -3703,6 +4155,24 @@ export class ObjectClient {
      */
     public listJobs(param: ClientListJobsRequest = {}, options?: ConfigurationOptions): Promise<JobList> {
         return this.api.listJobs(param.operation, param.limit, param.cursor,  options).toPromise();
+    }
+
+    /**
+     * Returns the Slack notifications of a template's draft, and your account's Slack notifications that post for it, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists. An account Slack notification (`template_id` null) shows the settings it posts with for this template, with the template's changes in `customization`. A Slack notification's webhook URL is never returned. 
+     * List Slack notifications
+     * @param param the request object
+     */
+    public listSlackNotificationsWithHttpInfo(param: ClientListSlackNotificationsRequest, options?: ConfigurationOptions): Promise<HttpInfo<SlackNotificationList>> {
+        return this.api.listSlackNotificationsWithHttpInfo(param.templateId, param.limit, param.cursor,  options).toPromise();
+    }
+
+    /**
+     * Returns the Slack notifications of a template's draft, and your account's Slack notifications that post for it, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists. An account Slack notification (`template_id` null) shows the settings it posts with for this template, with the template's changes in `customization`. A Slack notification's webhook URL is never returned. 
+     * List Slack notifications
+     * @param param the request object
+     */
+    public listSlackNotifications(param: ClientListSlackNotificationsRequest, options?: ConfigurationOptions): Promise<SlackNotificationList> {
+        return this.api.listSlackNotifications(param.templateId, param.limit, param.cursor,  options).toPromise();
     }
 
     /**
@@ -4066,6 +4536,24 @@ export class ObjectClient {
     }
 
     /**
+     * Posts a test message to the account Slack notification's channel now, so you can check that it arrives. The message says it's a test, names the API token's user and lists the events the Slack notification posts. It isn't recorded on any submission, and a test that fails doesn't count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+     * Send a test message for an account Slack notification
+     * @param param the request object
+     */
+    public sendAccountSlackNotificationTestMessageWithHttpInfo(param: ClientSendAccountSlackNotificationTestMessageRequest, options?: ConfigurationOptions): Promise<HttpInfo<SlackNotificationTestMessage>> {
+        return this.api.sendAccountSlackNotificationTestMessageWithHttpInfo(param.slackNotificationId, param.idempotencyKey,  options).toPromise();
+    }
+
+    /**
+     * Posts a test message to the account Slack notification's channel now, so you can check that it arrives. The message says it's a test, names the API token's user and lists the events the Slack notification posts. It isn't recorded on any submission, and a test that fails doesn't count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+     * Send a test message for an account Slack notification
+     * @param param the request object
+     */
+    public sendAccountSlackNotificationTestMessage(param: ClientSendAccountSlackNotificationTestMessageRequest, options?: ConfigurationOptions): Promise<SlackNotificationTestMessage> {
+        return this.api.sendAccountSlackNotificationTestMessage(param.slackNotificationId, param.idempotencyKey,  options).toPromise();
+    }
+
+    /**
      * Sends the email action's email to the API token's user only, with each field and metadata value shown as its name in brackets, so you can check how it looks. When the email action attaches its files and the template is a PDF template, the test attaches the template's blank PDF. It isn't recorded on any submission. Without a paid plan, the user needs a confirmed email address. 
      * Send a test email
      * @param param the request object
@@ -4081,6 +4569,24 @@ export class ObjectClient {
      */
     public sendEmailActionTestEmail(param: ClientSendEmailActionTestEmailRequest, options?: ConfigurationOptions): Promise<EmailActionTestEmail> {
         return this.api.sendEmailActionTestEmail(param.templateId, param.emailActionId, param.idempotencyKey,  options).toPromise();
+    }
+
+    /**
+     * Posts a test message to the Slack notification's channel now, so you can check that it arrives. The message says it's a test, names the API token's user and lists the events the Slack notification posts for this template. It isn't recorded on any submission, and a test that fails doesn't count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+     * Send a test Slack message
+     * @param param the request object
+     */
+    public sendSlackNotificationTestMessageWithHttpInfo(param: ClientSendSlackNotificationTestMessageRequest, options?: ConfigurationOptions): Promise<HttpInfo<SlackNotificationTestMessage>> {
+        return this.api.sendSlackNotificationTestMessageWithHttpInfo(param.templateId, param.slackNotificationId, param.idempotencyKey,  options).toPromise();
+    }
+
+    /**
+     * Posts a test message to the Slack notification's channel now, so you can check that it arrives. The message says it's a test, names the API token's user and lists the events the Slack notification posts for this template. It isn't recorded on any submission, and a test that fails doesn't count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+     * Send a test Slack message
+     * @param param the request object
+     */
+    public sendSlackNotificationTestMessage(param: ClientSendSlackNotificationTestMessageRequest, options?: ConfigurationOptions): Promise<SlackNotificationTestMessage> {
+        return this.api.sendSlackNotificationTestMessage(param.templateId, param.slackNotificationId, param.idempotencyKey,  options).toPromise();
     }
 
     /**
@@ -4156,6 +4662,24 @@ export class ObjectClient {
     }
 
     /**
+     * Changes one of your account's Slack notifications. Properties left out keep their values. Its templates' customizations keep their own changes, and follow the rest. Set `enabled` to false to stop its messages for every template, or to true to turn it back on after DocSpring turned it off. Send a new `webhook_url` to post to another channel. 
+     * Update an account Slack notification
+     * @param param the request object
+     */
+    public updateAccountSlackNotificationWithHttpInfo(param: ClientUpdateAccountSlackNotificationRequest, options?: ConfigurationOptions): Promise<HttpInfo<SlackNotification>> {
+        return this.api.updateAccountSlackNotificationWithHttpInfo(param.slackNotificationId, param.body, param.idempotencyKey,  options).toPromise();
+    }
+
+    /**
+     * Changes one of your account's Slack notifications. Properties left out keep their values. Its templates' customizations keep their own changes, and follow the rest. Set `enabled` to false to stop its messages for every template, or to true to turn it back on after DocSpring turned it off. Send a new `webhook_url` to post to another channel. 
+     * Update an account Slack notification
+     * @param param the request object
+     */
+    public updateAccountSlackNotification(param: ClientUpdateAccountSlackNotificationRequest, options?: ConfigurationOptions): Promise<SlackNotification> {
+        return this.api.updateAccountSlackNotification(param.slackNotificationId, param.body, param.idempotencyKey,  options).toPromise();
+    }
+
+    /**
      * Changes an email action's settings. Properties left out keep their values. Set `enabled` to false to stop its emails, or to true to turn it back on after DocSpring turned it off. 
      * Update an email action
      * @param param the request object
@@ -4207,6 +4731,42 @@ export class ObjectClient {
      */
     public updateSignatureRequest(param: ClientUpdateSignatureRequestRequest, options?: ConfigurationOptions): Promise<SignatureRequest> {
         return this.api.updateSignatureRequest(param.signatureRequestId, param.body, param.idempotencyKey,  options).toPromise();
+    }
+
+    /**
+     * Changes a Slack notification's settings. Properties left out keep their values. Set `enabled` to false to stop its messages, or to true to turn it back on after DocSpring turned it off. Send a new `webhook_url` to post to another channel. 
+     * Update a Slack notification
+     * @param param the request object
+     */
+    public updateSlackNotificationWithHttpInfo(param: ClientUpdateSlackNotificationRequest, options?: ConfigurationOptions): Promise<HttpInfo<SlackNotification>> {
+        return this.api.updateSlackNotificationWithHttpInfo(param.templateId, param.slackNotificationId, param.body, param.idempotencyKey,  options).toPromise();
+    }
+
+    /**
+     * Changes a Slack notification's settings. Properties left out keep their values. Set `enabled` to false to stop its messages, or to true to turn it back on after DocSpring turned it off. Send a new `webhook_url` to post to another channel. 
+     * Update a Slack notification
+     * @param param the request object
+     */
+    public updateSlackNotification(param: ClientUpdateSlackNotificationRequest, options?: ConfigurationOptions): Promise<SlackNotification> {
+        return this.api.updateSlackNotification(param.templateId, param.slackNotificationId, param.body, param.idempotencyKey,  options).toPromise();
+    }
+
+    /**
+     * Changes one of your account's Slack notifications for this template only, replacing any changes the template had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification, including later changes to it. A template's `messages` replace the account's event by event. Set `enabled` to false to stop it posting for this template. It posts to the same channel: for another channel, create a Slack notification on the template. 
+     * Customize an account Slack notification for a template
+     * @param param the request object
+     */
+    public updateSlackNotificationCustomizationWithHttpInfo(param: ClientUpdateSlackNotificationCustomizationRequest, options?: ConfigurationOptions): Promise<HttpInfo<SlackNotification>> {
+        return this.api.updateSlackNotificationCustomizationWithHttpInfo(param.templateId, param.slackNotificationId, param.body, param.idempotencyKey,  options).toPromise();
+    }
+
+    /**
+     * Changes one of your account's Slack notifications for this template only, replacing any changes the template had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification, including later changes to it. A template's `messages` replace the account's event by event. Set `enabled` to false to stop it posting for this template. It posts to the same channel: for another channel, create a Slack notification on the template. 
+     * Customize an account Slack notification for a template
+     * @param param the request object
+     */
+    public updateSlackNotificationCustomization(param: ClientUpdateSlackNotificationCustomizationRequest, options?: ConfigurationOptions): Promise<SlackNotification> {
+        return this.api.updateSlackNotificationCustomization(param.templateId, param.slackNotificationId, param.body, param.idempotencyKey,  options).toPromise();
     }
 
     /**

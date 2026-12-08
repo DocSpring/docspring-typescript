@@ -19,6 +19,7 @@ import { CombinedPdfList } from '../models/CombinedPdfList';
 import { CompressPdfRequest } from '../models/CompressPdfRequest';
 import { CopyTemplateRequest } from '../models/CopyTemplateRequest';
 import { CreateAccountEmailActionRequest } from '../models/CreateAccountEmailActionRequest';
+import { CreateAccountSlackNotificationRequest } from '../models/CreateAccountSlackNotificationRequest';
 import { CreateCombinedPdfRequest } from '../models/CreateCombinedPdfRequest';
 import { CreateCustomFileFromUploadRequest } from '../models/CreateCustomFileFromUploadRequest';
 import { CreateEmailActionRequest } from '../models/CreateEmailActionRequest';
@@ -26,6 +27,7 @@ import { CreateEmailDomainRequest } from '../models/CreateEmailDomainRequest';
 import { CreateFolderRequest } from '../models/CreateFolderRequest';
 import { CreateSignatureRequestEventRequest } from '../models/CreateSignatureRequestEventRequest';
 import { CreateSignatureRequestTokenRequest } from '../models/CreateSignatureRequestTokenRequest';
+import { CreateSlackNotificationRequest } from '../models/CreateSlackNotificationRequest';
 import { CreateSubmissionBatchRequest } from '../models/CreateSubmissionBatchRequest';
 import { CreateSubmissionRequest } from '../models/CreateSubmissionRequest';
 import { CreateTemplatePreviewRequest } from '../models/CreateTemplatePreviewRequest';
@@ -74,6 +76,9 @@ import { SendSupportFeedbackRequest } from '../models/SendSupportFeedbackRequest
 import { SignatureRequest } from '../models/SignatureRequest';
 import { SignatureRequestEvent } from '../models/SignatureRequestEvent';
 import { SignatureRequestToken } from '../models/SignatureRequestToken';
+import { SlackNotification } from '../models/SlackNotification';
+import { SlackNotificationList } from '../models/SlackNotificationList';
+import { SlackNotificationTestMessage } from '../models/SlackNotificationTestMessage';
 import { SplitPdfRequest } from '../models/SplitPdfRequest';
 import { Submission } from '../models/Submission';
 import { SubmissionBatch } from '../models/SubmissionBatch';
@@ -95,9 +100,12 @@ import { TemplatePreview } from '../models/TemplatePreview';
 import { TemplateSummaryList } from '../models/TemplateSummaryList';
 import { TemplateVersion } from '../models/TemplateVersion';
 import { UpdateAccountEmailActionRequest } from '../models/UpdateAccountEmailActionRequest';
+import { UpdateAccountSlackNotificationRequest } from '../models/UpdateAccountSlackNotificationRequest';
 import { UpdateEmailActionCustomizationRequest } from '../models/UpdateEmailActionCustomizationRequest';
 import { UpdateEmailActionRequest } from '../models/UpdateEmailActionRequest';
 import { UpdateSignatureRequestRequest } from '../models/UpdateSignatureRequestRequest';
+import { UpdateSlackNotificationCustomizationRequest } from '../models/UpdateSlackNotificationCustomizationRequest';
+import { UpdateSlackNotificationRequest } from '../models/UpdateSlackNotificationRequest';
 import { UpdateTemplateDocumentRequest } from '../models/UpdateTemplateDocumentRequest';
 import { UpdateTemplateFieldsRequest } from '../models/UpdateTemplateFieldsRequest';
 import { UpdateTemplateRequest } from '../models/UpdateTemplateRequest';
@@ -484,6 +492,63 @@ export class ClientRequestFactory extends BaseAPIRequestFactory {
 
         if (_config.validateRequests !== false) {
             validateRequest("createAccountEmailAction", requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
+     * Adds a Slack notification to your account. It posts a message to `webhook_url` for each of its `events`, for every template, or only for the templates in `template_ids` and the templates in the folders in `folder_ids` (and the folders inside them). Each template can turn it off or change its settings for that template only (`PUT /templates/{template_id}/slack_notifications/{slack_notification_id}/customization`). Create an incoming webhook URL in Slack for the channel, or choose the channel with Add to Slack in the dashboard. 
+     * Create an account Slack notification
+     * @param body The account Slack notification to create. Properties left out get their defaults, and it posts for every template unless it lists `template_ids` or `folder_ids`.
+     * @param idempotencyKey A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public async createAccountSlackNotification(body: CreateAccountSlackNotificationRequest, idempotencyKey?: string, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'body' is not null or undefined
+        if (body === null || body === undefined) {
+            throw new RequiredError("Client", "createAccountSlackNotification", "body");
+        }
+
+
+
+        // Path Params
+        const localVarPath = '/slack_notifications';
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.POST);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+        // Header Params
+        requestContext.setHeaderParam("Idempotency-Key", ObjectSerializer.serialize(idempotencyKey, "string", ""));
+
+
+        // Body Params
+        const contentType = ObjectSerializer.getPreferredMediaType([
+            "application/json"
+        ]);
+        requestContext.setHeaderParam("Content-Type", contentType);
+        const serializedBody = ObjectSerializer.stringify(
+            ObjectSerializer.serialize(body, "CreateAccountSlackNotificationRequest", ""),
+            contentType
+        );
+        requestContext.setBody(serializedBody);
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["api_token_basic"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        if (_config.validateRequests !== false) {
+            validateRequest("createAccountSlackNotification", requestContext);
         }
 
         return requestContext;
@@ -909,6 +974,71 @@ export class ClientRequestFactory extends BaseAPIRequestFactory {
 
         if (_config.validateRequests !== false) {
             validateRequest("createSignatureRequestToken", requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
+     * Adds a Slack notification to a template's draft. From then on, it posts a message to `webhook_url` for each of its `events`: a document that's generated, a submission that fails, or a signature request that's sent, opened, signed or declined. Each event has a default message, and `messages` replaces any of them with your own. Create an incoming webhook URL in Slack for the channel. To post for many templates, create an account Slack notification instead (`POST /slack_notifications`). 
+     * Create a Slack notification
+     * @param templateId The template's ID.
+     * @param body The Slack notification to create. Properties left out get their defaults.
+     * @param idempotencyKey A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public async createSlackNotification(templateId: string, body: CreateSlackNotificationRequest, idempotencyKey?: string, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'templateId' is not null or undefined
+        if (templateId === null || templateId === undefined) {
+            throw new RequiredError("Client", "createSlackNotification", "templateId");
+        }
+
+
+        // verify required parameter 'body' is not null or undefined
+        if (body === null || body === undefined) {
+            throw new RequiredError("Client", "createSlackNotification", "body");
+        }
+
+
+
+        // Path Params
+        const localVarPath = '/templates/{template_id}/slack_notifications'
+            .replace('{template_id}', encodeURIComponent(String(templateId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.POST);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+        // Header Params
+        requestContext.setHeaderParam("Idempotency-Key", ObjectSerializer.serialize(idempotencyKey, "string", ""));
+
+
+        // Body Params
+        const contentType = ObjectSerializer.getPreferredMediaType([
+            "application/json"
+        ]);
+        requestContext.setHeaderParam("Content-Type", contentType);
+        const serializedBody = ObjectSerializer.stringify(
+            ObjectSerializer.serialize(body, "CreateSlackNotificationRequest", ""),
+            contentType
+        );
+        requestContext.setBody(serializedBody);
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["api_token_basic"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        if (_config.validateRequests !== false) {
+            validateRequest("createSlackNotification", requestContext);
         }
 
         return requestContext;
@@ -1362,6 +1492,53 @@ export class ClientRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
+     * Deletes one of your account's Slack notifications, with every template's customization of it. Messages it has already queued aren't posted. Submissions keep the record of the messages it posted. 
+     * Delete an account Slack notification
+     * @param slackNotificationId The account Slack notification's ID.
+     * @param idempotencyKey A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public async deleteAccountSlackNotification(slackNotificationId: string, idempotencyKey?: string, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'slackNotificationId' is not null or undefined
+        if (slackNotificationId === null || slackNotificationId === undefined) {
+            throw new RequiredError("Client", "deleteAccountSlackNotification", "slackNotificationId");
+        }
+
+
+
+        // Path Params
+        const localVarPath = '/slack_notifications/{slack_notification_id}'
+            .replace('{slack_notification_id}', encodeURIComponent(String(slackNotificationId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.DELETE);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+        // Header Params
+        requestContext.setHeaderParam("Idempotency-Key", ObjectSerializer.serialize(idempotencyKey, "string", ""));
+
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["api_token_basic"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        if (_config.validateRequests !== false) {
+            validateRequest("deleteAccountSlackNotification", requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
      * Deletes a custom file and returns it. Use a live API token: test tokens can't delete custom files. 
      * Delete a custom file
      * @param customFileId The custom file's ID.
@@ -1654,6 +1831,116 @@ export class ClientRequestFactory extends BaseAPIRequestFactory {
 
         if (_config.validateRequests !== false) {
             validateRequest("deleteJob", requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
+     * Deletes a Slack notification. Messages it has already queued aren't posted. Submissions keep the record of the messages it posted. 
+     * Delete a Slack notification
+     * @param templateId The template's ID.
+     * @param slackNotificationId The Slack notification's ID.
+     * @param idempotencyKey A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public async deleteSlackNotification(templateId: string, slackNotificationId: string, idempotencyKey?: string, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'templateId' is not null or undefined
+        if (templateId === null || templateId === undefined) {
+            throw new RequiredError("Client", "deleteSlackNotification", "templateId");
+        }
+
+
+        // verify required parameter 'slackNotificationId' is not null or undefined
+        if (slackNotificationId === null || slackNotificationId === undefined) {
+            throw new RequiredError("Client", "deleteSlackNotification", "slackNotificationId");
+        }
+
+
+
+        // Path Params
+        const localVarPath = '/templates/{template_id}/slack_notifications/{slack_notification_id}'
+            .replace('{template_id}', encodeURIComponent(String(templateId)))
+            .replace('{slack_notification_id}', encodeURIComponent(String(slackNotificationId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.DELETE);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+        // Header Params
+        requestContext.setHeaderParam("Idempotency-Key", ObjectSerializer.serialize(idempotencyKey, "string", ""));
+
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["api_token_basic"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        if (_config.validateRequests !== false) {
+            validateRequest("deleteSlackNotification", requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
+     * Removes the template's changes to one of your account's Slack notifications: it posts for this template as it is, and again if the template had turned it off. 
+     * Reset an account Slack notification's customization
+     * @param templateId The template's ID.
+     * @param slackNotificationId The ID of one of your account's Slack notifications that posts for the template.
+     * @param idempotencyKey A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public async deleteSlackNotificationCustomization(templateId: string, slackNotificationId: string, idempotencyKey?: string, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'templateId' is not null or undefined
+        if (templateId === null || templateId === undefined) {
+            throw new RequiredError("Client", "deleteSlackNotificationCustomization", "templateId");
+        }
+
+
+        // verify required parameter 'slackNotificationId' is not null or undefined
+        if (slackNotificationId === null || slackNotificationId === undefined) {
+            throw new RequiredError("Client", "deleteSlackNotificationCustomization", "slackNotificationId");
+        }
+
+
+
+        // Path Params
+        const localVarPath = '/templates/{template_id}/slack_notifications/{slack_notification_id}/customization'
+            .replace('{template_id}', encodeURIComponent(String(templateId)))
+            .replace('{slack_notification_id}', encodeURIComponent(String(slackNotificationId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.DELETE);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+        // Header Params
+        requestContext.setHeaderParam("Idempotency-Key", ObjectSerializer.serialize(idempotencyKey, "string", ""));
+
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["api_token_basic"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        if (_config.validateRequests !== false) {
+            validateRequest("deleteSlackNotificationCustomization", requestContext);
         }
 
         return requestContext;
@@ -2208,6 +2495,48 @@ export class ClientRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
+     * Returns one of your account's Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+     * Get an account Slack notification
+     * @param slackNotificationId The account Slack notification's ID.
+     */
+    public async getAccountSlackNotification(slackNotificationId: string, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'slackNotificationId' is not null or undefined
+        if (slackNotificationId === null || slackNotificationId === undefined) {
+            throw new RequiredError("Client", "getAccountSlackNotification", "slackNotificationId");
+        }
+
+
+        // Path Params
+        const localVarPath = '/slack_notifications/{slack_notification_id}'
+            .replace('{slack_notification_id}', encodeURIComponent(String(slackNotificationId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["api_token_basic"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        if (_config.validateRequests !== false) {
+            validateRequest("getAccountSlackNotification", requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
      * Returns a combined PDF, with a temporary link to download it once it has been generated.
      * Get a combined PDF
      * @param combinedPdfId The combined PDF's ID.
@@ -2538,6 +2867,56 @@ export class ClientRequestFactory extends BaseAPIRequestFactory {
 
         if (_config.validateRequests !== false) {
             validateRequest("getSignatureRequest", requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
+     * Returns one of a template's Slack notifications, with its settings and whether its messages are failing. Its webhook URL is never returned. 
+     * Get a Slack notification
+     * @param templateId The template's ID.
+     * @param slackNotificationId The Slack notification's ID.
+     */
+    public async getSlackNotification(templateId: string, slackNotificationId: string, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'templateId' is not null or undefined
+        if (templateId === null || templateId === undefined) {
+            throw new RequiredError("Client", "getSlackNotification", "templateId");
+        }
+
+
+        // verify required parameter 'slackNotificationId' is not null or undefined
+        if (slackNotificationId === null || slackNotificationId === undefined) {
+            throw new RequiredError("Client", "getSlackNotification", "slackNotificationId");
+        }
+
+
+        // Path Params
+        const localVarPath = '/templates/{template_id}/slack_notifications/{slack_notification_id}'
+            .replace('{template_id}', encodeURIComponent(String(templateId)))
+            .replace('{slack_notification_id}', encodeURIComponent(String(slackNotificationId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["api_token_basic"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        if (_config.validateRequests !== false) {
+            validateRequest("getSlackNotification", requestContext);
         }
 
         return requestContext;
@@ -3258,6 +3637,54 @@ export class ClientRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
+     * Returns your account's Slack notifications, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists, for every template or for the templates and folders it lists. A template's own Slack notifications are listed with the template (`GET /templates/{template_id}/slack_notifications`). A Slack notification's webhook URL is never returned. 
+     * List account Slack notifications
+     * @param limit How many items to return (1-100, default 50).
+     * @param cursor The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one.
+     */
+    public async listAccountSlackNotifications(limit?: number, cursor?: string, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+
+
+        // Path Params
+        const localVarPath = '/slack_notifications';
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+        // Query Params
+        if (limit !== undefined) {
+            requestContext.setQueryParam("limit", ObjectSerializer.serialize(limit, "number", ""));
+        }
+
+        // Query Params
+        if (cursor !== undefined) {
+            requestContext.setQueryParam("cursor", ObjectSerializer.serialize(cursor, "string", ""));
+        }
+
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["api_token_basic"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        if (_config.validateRequests !== false) {
+            validateRequest("listAccountSlackNotifications", requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
      * Returns the combined PDFs in your account, newest first, one page at a time.
      * List combined PDFs
      * @param limit How many items to return (1-100, default 50).
@@ -3562,6 +3989,62 @@ export class ClientRequestFactory extends BaseAPIRequestFactory {
 
         if (_config.validateRequests !== false) {
             validateRequest("listJobs", requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
+     * Returns the Slack notifications of a template's draft, and your account's Slack notifications that post for it, newest first, one page at a time. Each one posts a message to a Slack channel for the events it lists. An account Slack notification (`template_id` null) shows the settings it posts with for this template, with the template's changes in `customization`. A Slack notification's webhook URL is never returned. 
+     * List Slack notifications
+     * @param templateId The template's ID.
+     * @param limit How many items to return (1-100, default 50).
+     * @param cursor The previous page's `next_cursor`, to get the next page. It's the ID of that page's last item, so get the next page before you delete or change the items on this one.
+     */
+    public async listSlackNotifications(templateId: string, limit?: number, cursor?: string, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'templateId' is not null or undefined
+        if (templateId === null || templateId === undefined) {
+            throw new RequiredError("Client", "listSlackNotifications", "templateId");
+        }
+
+
+
+
+        // Path Params
+        const localVarPath = '/templates/{template_id}/slack_notifications'
+            .replace('{template_id}', encodeURIComponent(String(templateId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.GET);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+        // Query Params
+        if (limit !== undefined) {
+            requestContext.setQueryParam("limit", ObjectSerializer.serialize(limit, "number", ""));
+        }
+
+        // Query Params
+        if (cursor !== undefined) {
+            requestContext.setQueryParam("cursor", ObjectSerializer.serialize(cursor, "string", ""));
+        }
+
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["api_token_basic"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        if (_config.validateRequests !== false) {
+            validateRequest("listSlackNotifications", requestContext);
         }
 
         return requestContext;
@@ -4919,6 +5402,53 @@ export class ClientRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
+     * Posts a test message to the account Slack notification's channel now, so you can check that it arrives. The message says it's a test, names the API token's user and lists the events the Slack notification posts. It isn't recorded on any submission, and a test that fails doesn't count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+     * Send a test message for an account Slack notification
+     * @param slackNotificationId The account Slack notification's ID.
+     * @param idempotencyKey A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public async sendAccountSlackNotificationTestMessage(slackNotificationId: string, idempotencyKey?: string, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'slackNotificationId' is not null or undefined
+        if (slackNotificationId === null || slackNotificationId === undefined) {
+            throw new RequiredError("Client", "sendAccountSlackNotificationTestMessage", "slackNotificationId");
+        }
+
+
+
+        // Path Params
+        const localVarPath = '/slack_notifications/{slack_notification_id}/test_message'
+            .replace('{slack_notification_id}', encodeURIComponent(String(slackNotificationId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.POST);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+        // Header Params
+        requestContext.setHeaderParam("Idempotency-Key", ObjectSerializer.serialize(idempotencyKey, "string", ""));
+
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["api_token_basic"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        if (_config.validateRequests !== false) {
+            validateRequest("sendAccountSlackNotificationTestMessage", requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
      * Sends the email action's email to the API token's user only, with each field and metadata value shown as its name in brackets, so you can check how it looks. When the email action attaches its files and the template is a PDF template, the test attaches the template's blank PDF. It isn't recorded on any submission. Without a paid plan, the user needs a confirmed email address. 
      * Send a test email
      * @param templateId The template's ID.
@@ -4968,6 +5498,61 @@ export class ClientRequestFactory extends BaseAPIRequestFactory {
 
         if (_config.validateRequests !== false) {
             validateRequest("sendEmailActionTestEmail", requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
+     * Posts a test message to the Slack notification's channel now, so you can check that it arrives. The message says it's a test, names the API token's user and lists the events the Slack notification posts for this template. It isn't recorded on any submission, and a test that fails doesn't count against the Slack notification.  An app connected with OAuth can only send a test message for a Slack notification it created. You can send 20 test messages an hour. 
+     * Send a test Slack message
+     * @param templateId The template's ID.
+     * @param slackNotificationId The Slack notification's ID.
+     * @param idempotencyKey A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public async sendSlackNotificationTestMessage(templateId: string, slackNotificationId: string, idempotencyKey?: string, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'templateId' is not null or undefined
+        if (templateId === null || templateId === undefined) {
+            throw new RequiredError("Client", "sendSlackNotificationTestMessage", "templateId");
+        }
+
+
+        // verify required parameter 'slackNotificationId' is not null or undefined
+        if (slackNotificationId === null || slackNotificationId === undefined) {
+            throw new RequiredError("Client", "sendSlackNotificationTestMessage", "slackNotificationId");
+        }
+
+
+
+        // Path Params
+        const localVarPath = '/templates/{template_id}/slack_notifications/{slack_notification_id}/test_message'
+            .replace('{template_id}', encodeURIComponent(String(templateId)))
+            .replace('{slack_notification_id}', encodeURIComponent(String(slackNotificationId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.POST);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+        // Header Params
+        requestContext.setHeaderParam("Idempotency-Key", ObjectSerializer.serialize(idempotencyKey, "string", ""));
+
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["api_token_basic"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        if (_config.validateRequests !== false) {
+            validateRequest("sendSlackNotificationTestMessage", requestContext);
         }
 
         return requestContext;
@@ -5194,6 +5779,71 @@ export class ClientRequestFactory extends BaseAPIRequestFactory {
     }
 
     /**
+     * Changes one of your account's Slack notifications. Properties left out keep their values. Its templates' customizations keep their own changes, and follow the rest. Set `enabled` to false to stop its messages for every template, or to true to turn it back on after DocSpring turned it off. Send a new `webhook_url` to post to another channel. 
+     * Update an account Slack notification
+     * @param slackNotificationId The account Slack notification's ID.
+     * @param body The settings to change. Properties left out keep their values.
+     * @param idempotencyKey A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public async updateAccountSlackNotification(slackNotificationId: string, body: UpdateAccountSlackNotificationRequest, idempotencyKey?: string, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'slackNotificationId' is not null or undefined
+        if (slackNotificationId === null || slackNotificationId === undefined) {
+            throw new RequiredError("Client", "updateAccountSlackNotification", "slackNotificationId");
+        }
+
+
+        // verify required parameter 'body' is not null or undefined
+        if (body === null || body === undefined) {
+            throw new RequiredError("Client", "updateAccountSlackNotification", "body");
+        }
+
+
+
+        // Path Params
+        const localVarPath = '/slack_notifications/{slack_notification_id}'
+            .replace('{slack_notification_id}', encodeURIComponent(String(slackNotificationId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.PUT);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+        // Header Params
+        requestContext.setHeaderParam("Idempotency-Key", ObjectSerializer.serialize(idempotencyKey, "string", ""));
+
+
+        // Body Params
+        const contentType = ObjectSerializer.getPreferredMediaType([
+            "application/json"
+        ]);
+        requestContext.setHeaderParam("Content-Type", contentType);
+        const serializedBody = ObjectSerializer.stringify(
+            ObjectSerializer.serialize(body, "UpdateAccountSlackNotificationRequest", ""),
+            contentType
+        );
+        requestContext.setBody(serializedBody);
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["api_token_basic"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        if (_config.validateRequests !== false) {
+            validateRequest("updateAccountSlackNotification", requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
      * Changes an email action's settings. Properties left out keep their values. Set `enabled` to false to stop its emails, or to true to turn it back on after DocSpring turned it off. 
      * Update an email action
      * @param templateId The template's ID.
@@ -5399,6 +6049,152 @@ export class ClientRequestFactory extends BaseAPIRequestFactory {
 
         if (_config.validateRequests !== false) {
             validateRequest("updateSignatureRequest", requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
+     * Changes a Slack notification's settings. Properties left out keep their values. Set `enabled` to false to stop its messages, or to true to turn it back on after DocSpring turned it off. Send a new `webhook_url` to post to another channel. 
+     * Update a Slack notification
+     * @param templateId The template's ID.
+     * @param slackNotificationId The Slack notification's ID.
+     * @param body The settings to change. Properties left out keep their values.
+     * @param idempotencyKey A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public async updateSlackNotification(templateId: string, slackNotificationId: string, body: UpdateSlackNotificationRequest, idempotencyKey?: string, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'templateId' is not null or undefined
+        if (templateId === null || templateId === undefined) {
+            throw new RequiredError("Client", "updateSlackNotification", "templateId");
+        }
+
+
+        // verify required parameter 'slackNotificationId' is not null or undefined
+        if (slackNotificationId === null || slackNotificationId === undefined) {
+            throw new RequiredError("Client", "updateSlackNotification", "slackNotificationId");
+        }
+
+
+        // verify required parameter 'body' is not null or undefined
+        if (body === null || body === undefined) {
+            throw new RequiredError("Client", "updateSlackNotification", "body");
+        }
+
+
+
+        // Path Params
+        const localVarPath = '/templates/{template_id}/slack_notifications/{slack_notification_id}'
+            .replace('{template_id}', encodeURIComponent(String(templateId)))
+            .replace('{slack_notification_id}', encodeURIComponent(String(slackNotificationId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.PUT);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+        // Header Params
+        requestContext.setHeaderParam("Idempotency-Key", ObjectSerializer.serialize(idempotencyKey, "string", ""));
+
+
+        // Body Params
+        const contentType = ObjectSerializer.getPreferredMediaType([
+            "application/json"
+        ]);
+        requestContext.setHeaderParam("Content-Type", contentType);
+        const serializedBody = ObjectSerializer.stringify(
+            ObjectSerializer.serialize(body, "UpdateSlackNotificationRequest", ""),
+            contentType
+        );
+        requestContext.setBody(serializedBody);
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["api_token_basic"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        if (_config.validateRequests !== false) {
+            validateRequest("updateSlackNotification", requestContext);
+        }
+
+        return requestContext;
+    }
+
+    /**
+     * Changes one of your account's Slack notifications for this template only, replacing any changes the template had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification, including later changes to it. A template's `messages` replace the account's event by event. Set `enabled` to false to stop it posting for this template. It posts to the same channel: for another channel, create a Slack notification on the template. 
+     * Customize an account Slack notification for a template
+     * @param templateId The template's ID.
+     * @param slackNotificationId The ID of one of your account's Slack notifications that posts for the template.
+     * @param body The template's changes to the account Slack notification, replacing any it had. Each setting you send is changed for this template, and the ones you leave out follow the account Slack notification. `enabled: false` stops it posting for this template; left out, it posts.
+     * @param idempotencyKey A key of your own, such as a UUID, that makes it safe to send this request again: for 24 hours, DocSpring answers a request with the same key from the same API token with the first request's response (and an `Idempotent-Replayed: true` header) instead of processing it again. Send a new key with each new request, and the same key each time you send the same request again, such as after a timeout, a network error or a 5xx. The same key with a different request is a 422 `idempotency_key_reused`. A 409 `idempotency_key_in_use` with a `Retry-After` header means the first request is still being processed: send the request again then. A repeated response is the first one as it was, so its `download_url` links may have expired: use `permanent_url`, or get the record again for new links.
+     */
+    public async updateSlackNotificationCustomization(templateId: string, slackNotificationId: string, body: UpdateSlackNotificationCustomizationRequest, idempotencyKey?: string, _options?: Configuration): Promise<RequestContext> {
+        let _config = _options || this.configuration;
+
+        // verify required parameter 'templateId' is not null or undefined
+        if (templateId === null || templateId === undefined) {
+            throw new RequiredError("Client", "updateSlackNotificationCustomization", "templateId");
+        }
+
+
+        // verify required parameter 'slackNotificationId' is not null or undefined
+        if (slackNotificationId === null || slackNotificationId === undefined) {
+            throw new RequiredError("Client", "updateSlackNotificationCustomization", "slackNotificationId");
+        }
+
+
+        // verify required parameter 'body' is not null or undefined
+        if (body === null || body === undefined) {
+            throw new RequiredError("Client", "updateSlackNotificationCustomization", "body");
+        }
+
+
+
+        // Path Params
+        const localVarPath = '/templates/{template_id}/slack_notifications/{slack_notification_id}/customization'
+            .replace('{template_id}', encodeURIComponent(String(templateId)))
+            .replace('{slack_notification_id}', encodeURIComponent(String(slackNotificationId)));
+
+        // Make Request Context
+        const requestContext = _config.baseServer.makeRequestContext(localVarPath, HttpMethod.PUT);
+        requestContext.setHeaderParam("Accept", "application/json, */*;q=0.8")
+
+        // Header Params
+        requestContext.setHeaderParam("Idempotency-Key", ObjectSerializer.serialize(idempotencyKey, "string", ""));
+
+
+        // Body Params
+        const contentType = ObjectSerializer.getPreferredMediaType([
+            "application/json"
+        ]);
+        requestContext.setHeaderParam("Content-Type", contentType);
+        const serializedBody = ObjectSerializer.stringify(
+            ObjectSerializer.serialize(body, "UpdateSlackNotificationCustomizationRequest", ""),
+            contentType
+        );
+        requestContext.setBody(serializedBody);
+
+        let authMethod: SecurityAuthentication | undefined;
+        // Apply auth methods
+        authMethod = _config.authMethods["api_token_basic"]
+        if (authMethod?.applySecurityAuthentication) {
+            await authMethod?.applySecurityAuthentication(requestContext);
+        }
+        
+        const defaultAuth: SecurityAuthentication | undefined = _config?.authMethods?.default
+        if (defaultAuth?.applySecurityAuthentication) {
+            await defaultAuth?.applySecurityAuthentication(requestContext);
+        }
+
+        if (_config.validateRequests !== false) {
+            validateRequest("updateSlackNotificationCustomization", requestContext);
         }
 
         return requestContext;
@@ -6485,6 +7281,63 @@ export class ClientResponseProcessor {
      * Unwraps the actual response sent by the server from the response context and deserializes the response content
      * to the expected objects
      *
+     * @params response Response returned by the server for a request to createAccountSlackNotification
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async createAccountSlackNotificationWithHttpInfo(response: ResponseContext): Promise<HttpInfo<SlackNotification >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("201", response.httpStatusCode)) {
+            const body: SlackNotification = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotification", ""
+            ) as SlackNotification;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("422", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "invalid Slack notification", body, response.headers);
+        }
+        if (isCodeInRange("403", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "over the plan\&#39;s active integrations", body, response.headers);
+        }
+        if (isCodeInRange("401", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "authentication failed", body, response.headers);
+        }
+        if (isCodeInRange("429", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "Too many requests: wait the number of seconds in the Retry-After header, then send the request again.", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: SlackNotification = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotification", ""
+            ) as SlackNotification;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
      * @params response Response returned by the server for a request to createCombinedPdf
      * @throws ApiException if the response code was not in [200, 299]
      */
@@ -6916,6 +7769,70 @@ export class ClientResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "SignatureRequestToken", ""
             ) as SignatureRequestToken;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to createSlackNotification
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async createSlackNotificationWithHttpInfo(response: ResponseContext): Promise<HttpInfo<SlackNotification >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("201", response.httpStatusCode)) {
+            const body: SlackNotification = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotification", ""
+            ) as SlackNotification;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("422", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "invalid Slack notification", body, response.headers);
+        }
+        if (isCodeInRange("403", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "over the plan\&#39;s active integrations", body, response.headers);
+        }
+        if (isCodeInRange("409", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "locked template", body, response.headers);
+        }
+        if (isCodeInRange("401", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "authentication failed", body, response.headers);
+        }
+        if (isCodeInRange("429", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "Too many requests: wait the number of seconds in the Retry-After header, then send the request again.", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: SlackNotification = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotification", ""
+            ) as SlackNotification;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 
@@ -7374,6 +8291,49 @@ export class ClientResponseProcessor {
      * Unwraps the actual response sent by the server from the response context and deserializes the response content
      * to the expected objects
      *
+     * @params response Response returned by the server for a request to deleteAccountSlackNotification
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async deleteAccountSlackNotificationWithHttpInfo(response: ResponseContext): Promise<HttpInfo<SlackNotification >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: SlackNotification = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotification", ""
+            ) as SlackNotification;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("401", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "authentication failed", body, response.headers);
+        }
+        if (isCodeInRange("429", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "Too many requests: wait the number of seconds in the Retry-After header, then send the request again.", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: SlackNotification = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotification", ""
+            ) as SlackNotification;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
      * @params response Response returned by the server for a request to deleteCustomFile
      * @throws ApiException if the response code was not in [200, 299]
      */
@@ -7678,6 +8638,106 @@ export class ClientResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "Job", ""
             ) as Job;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to deleteSlackNotification
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async deleteSlackNotificationWithHttpInfo(response: ResponseContext): Promise<HttpInfo<SlackNotification >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: SlackNotification = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotification", ""
+            ) as SlackNotification;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("409", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "locked template", body, response.headers);
+        }
+        if (isCodeInRange("401", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "authentication failed", body, response.headers);
+        }
+        if (isCodeInRange("429", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "Too many requests: wait the number of seconds in the Retry-After header, then send the request again.", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: SlackNotification = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotification", ""
+            ) as SlackNotification;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to deleteSlackNotificationCustomization
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async deleteSlackNotificationCustomizationWithHttpInfo(response: ResponseContext): Promise<HttpInfo<SlackNotification >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: SlackNotification = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotification", ""
+            ) as SlackNotification;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("409", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "locked template", body, response.headers);
+        }
+        if (isCodeInRange("401", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "authentication failed", body, response.headers);
+        }
+        if (isCodeInRange("429", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "Too many requests: wait the number of seconds in the Retry-After header, then send the request again.", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: SlackNotification = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotification", ""
+            ) as SlackNotification;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 
@@ -8307,6 +9367,56 @@ export class ClientResponseProcessor {
      * Unwraps the actual response sent by the server from the response context and deserializes the response content
      * to the expected objects
      *
+     * @params response Response returned by the server for a request to getAccountSlackNotification
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async getAccountSlackNotificationWithHttpInfo(response: ResponseContext): Promise<HttpInfo<SlackNotification >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: SlackNotification = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotification", ""
+            ) as SlackNotification;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("404", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "account Slack notification not found", body, response.headers);
+        }
+        if (isCodeInRange("401", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "authentication failed", body, response.headers);
+        }
+        if (isCodeInRange("429", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "Too many requests: wait the number of seconds in the Retry-After header, then send the request again.", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: SlackNotification = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotification", ""
+            ) as SlackNotification;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
      * @params response Response returned by the server for a request to getCombinedPdf
      * @throws ApiException if the response code was not in [200, 299]
      */
@@ -8690,6 +9800,56 @@ export class ClientResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "SignatureRequest", ""
             ) as SignatureRequest;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to getSlackNotification
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async getSlackNotificationWithHttpInfo(response: ResponseContext): Promise<HttpInfo<SlackNotification >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: SlackNotification = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotification", ""
+            ) as SlackNotification;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("404", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "Slack notification not found", body, response.headers);
+        }
+        if (isCodeInRange("401", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "authentication failed", body, response.headers);
+        }
+        if (isCodeInRange("429", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "Too many requests: wait the number of seconds in the Retry-After header, then send the request again.", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: SlackNotification = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotification", ""
+            ) as SlackNotification;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 
@@ -9449,6 +10609,49 @@ export class ClientResponseProcessor {
      * Unwraps the actual response sent by the server from the response context and deserializes the response content
      * to the expected objects
      *
+     * @params response Response returned by the server for a request to listAccountSlackNotifications
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async listAccountSlackNotificationsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<SlackNotificationList >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: SlackNotificationList = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotificationList", ""
+            ) as SlackNotificationList;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("401", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "authentication failed", body, response.headers);
+        }
+        if (isCodeInRange("429", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "Too many requests: wait the number of seconds in the Retry-After header, then send the request again.", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: SlackNotificationList = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotificationList", ""
+            ) as SlackNotificationList;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
      * @params response Response returned by the server for a request to listCombinedPdfs
      * @throws ApiException if the response code was not in [200, 299]
      */
@@ -9725,6 +10928,56 @@ export class ClientResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "JobList", ""
             ) as JobList;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to listSlackNotifications
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async listSlackNotificationsWithHttpInfo(response: ResponseContext): Promise<HttpInfo<SlackNotificationList >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: SlackNotificationList = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotificationList", ""
+            ) as SlackNotificationList;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("404", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "template not found", body, response.headers);
+        }
+        if (isCodeInRange("401", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "authentication failed", body, response.headers);
+        }
+        if (isCodeInRange("429", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "Too many requests: wait the number of seconds in the Retry-After header, then send the request again.", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: SlackNotificationList = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotificationList", ""
+            ) as SlackNotificationList;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 
@@ -10896,6 +12149,56 @@ export class ClientResponseProcessor {
      * Unwraps the actual response sent by the server from the response context and deserializes the response content
      * to the expected objects
      *
+     * @params response Response returned by the server for a request to sendAccountSlackNotificationTestMessage
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async sendAccountSlackNotificationTestMessageWithHttpInfo(response: ResponseContext): Promise<HttpInfo<SlackNotificationTestMessage >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: SlackNotificationTestMessage = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotificationTestMessage", ""
+            ) as SlackNotificationTestMessage;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("409", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "Slack refused the message", body, response.headers);
+        }
+        if (isCodeInRange("401", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "authentication failed", body, response.headers);
+        }
+        if (isCodeInRange("429", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "Too many requests: wait the number of seconds in the Retry-After header, then send the request again.", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: SlackNotificationTestMessage = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotificationTestMessage", ""
+            ) as SlackNotificationTestMessage;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
      * @params response Response returned by the server for a request to sendEmailActionTestEmail
      * @throws ApiException if the response code was not in [200, 299]
      */
@@ -10943,6 +12246,56 @@ export class ClientResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "EmailActionTestEmail", ""
             ) as EmailActionTestEmail;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to sendSlackNotificationTestMessage
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async sendSlackNotificationTestMessageWithHttpInfo(response: ResponseContext): Promise<HttpInfo<SlackNotificationTestMessage >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: SlackNotificationTestMessage = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotificationTestMessage", ""
+            ) as SlackNotificationTestMessage;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("409", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "Slack refused the message", body, response.headers);
+        }
+        if (isCodeInRange("401", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "authentication failed", body, response.headers);
+        }
+        if (isCodeInRange("429", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "Too many requests: wait the number of seconds in the Retry-After header, then send the request again.", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: SlackNotificationTestMessage = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotificationTestMessage", ""
+            ) as SlackNotificationTestMessage;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 
@@ -11167,6 +12520,56 @@ export class ClientResponseProcessor {
      * Unwraps the actual response sent by the server from the response context and deserializes the response content
      * to the expected objects
      *
+     * @params response Response returned by the server for a request to updateAccountSlackNotification
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async updateAccountSlackNotificationWithHttpInfo(response: ResponseContext): Promise<HttpInfo<SlackNotification >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: SlackNotification = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotification", ""
+            ) as SlackNotification;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("422", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "invalid Slack notification", body, response.headers);
+        }
+        if (isCodeInRange("401", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "authentication failed", body, response.headers);
+        }
+        if (isCodeInRange("429", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "Too many requests: wait the number of seconds in the Retry-After header, then send the request again.", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: SlackNotification = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotification", ""
+            ) as SlackNotification;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
      * @params response Response returned by the server for a request to updateEmailAction
      * @throws ApiException if the response code was not in [200, 299]
      */
@@ -11335,6 +12738,120 @@ export class ClientResponseProcessor {
                 ObjectSerializer.parse(await response.body.text(), contentType),
                 "SignatureRequest", ""
             ) as SignatureRequest;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to updateSlackNotification
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async updateSlackNotificationWithHttpInfo(response: ResponseContext): Promise<HttpInfo<SlackNotification >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: SlackNotification = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotification", ""
+            ) as SlackNotification;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("422", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "invalid Slack notification", body, response.headers);
+        }
+        if (isCodeInRange("409", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "account Slack notification", body, response.headers);
+        }
+        if (isCodeInRange("401", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "authentication failed", body, response.headers);
+        }
+        if (isCodeInRange("429", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "Too many requests: wait the number of seconds in the Retry-After header, then send the request again.", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: SlackNotification = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotification", ""
+            ) as SlackNotification;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+
+        throw new ApiException<string | Blob | undefined>(response.httpStatusCode, "Unknown API Status Code!", await response.getBodyAsAny(), response.headers);
+    }
+
+    /**
+     * Unwraps the actual response sent by the server from the response context and deserializes the response content
+     * to the expected objects
+     *
+     * @params response Response returned by the server for a request to updateSlackNotificationCustomization
+     * @throws ApiException if the response code was not in [200, 299]
+     */
+     public async updateSlackNotificationCustomizationWithHttpInfo(response: ResponseContext): Promise<HttpInfo<SlackNotification >> {
+        const contentType = ObjectSerializer.normalizeMediaType(response.headers["content-type"]);
+        if (isCodeInRange("200", response.httpStatusCode)) {
+            const body: SlackNotification = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotification", ""
+            ) as SlackNotification;
+            return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
+        }
+        if (isCodeInRange("422", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "invalid customization", body, response.headers);
+        }
+        if (isCodeInRange("409", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "template\&#39;s own Slack notification", body, response.headers);
+        }
+        if (isCodeInRange("401", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "authentication failed", body, response.headers);
+        }
+        if (isCodeInRange("429", response.httpStatusCode)) {
+            const body: ErrorResponse = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "ErrorResponse", ""
+            ) as ErrorResponse;
+            throw new ApiException<ErrorResponse>(response.httpStatusCode, "Too many requests: wait the number of seconds in the Retry-After header, then send the request again.", body, response.headers);
+        }
+
+        // Work around for missing responses in specification, e.g. for petstore.yaml
+        if (response.httpStatusCode >= 200 && response.httpStatusCode <= 299) {
+            const body: SlackNotification = ObjectSerializer.deserialize(
+                ObjectSerializer.parse(await response.body.text(), contentType),
+                "SlackNotification", ""
+            ) as SlackNotification;
             return new HttpInfo(response.httpStatusCode, response.headers, response.body, body);
         }
 

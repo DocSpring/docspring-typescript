@@ -231,10 +231,6 @@ export class Template {
     */
     'form_sections_in_order': boolean;
     /**
-    * Whether `slack_webhook_url` is set.
-    */
-    'has_slack_webhook_url': boolean;
-    /**
     * Who last changed the draft: a user in your account, an API token, or someone using the embedded template editor. Null if no change has been recorded.
     */
     'last_changed_by': TemplateActor | null;
@@ -612,12 +608,6 @@ export class Template {
         {
             "name": "form_sections_in_order",
             "baseName": "form_sections_in_order",
-            "type": "boolean",
-            "format": ""
-        },
-        {
-            "name": "has_slack_webhook_url",
-            "baseName": "has_slack_webhook_url",
             "type": "boolean",
             "format": ""
         },

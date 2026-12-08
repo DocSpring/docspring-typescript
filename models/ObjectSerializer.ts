@@ -19,6 +19,7 @@ export * from '../models/CombinedPdfState';
 export * from '../models/CompressPdfRequest';
 export * from '../models/CopyTemplateRequest';
 export * from '../models/CreateAccountEmailActionRequest';
+export * from '../models/CreateAccountSlackNotificationRequest';
 export * from '../models/CreateCombinedPdfRequest';
 export * from '../models/CreateCustomFileFromUploadRequest';
 export * from '../models/CreateEmailActionRequest';
@@ -26,6 +27,7 @@ export * from '../models/CreateEmailDomainRequest';
 export * from '../models/CreateFolderRequest';
 export * from '../models/CreateSignatureRequestEventRequest';
 export * from '../models/CreateSignatureRequestTokenRequest';
+export * from '../models/CreateSlackNotificationRequest';
 export * from '../models/CreateSubmissionBatchRequest';
 export * from '../models/CreateSubmissionRequest';
 export * from '../models/CreateTemplatePreviewRequest';
@@ -153,6 +155,13 @@ export * from '../models/SignatureRequestState';
 export * from '../models/SignatureRequestToken';
 export * from '../models/SignatureRequestTokenType';
 export * from '../models/SigningOrder';
+export * from '../models/SlackNotification';
+export * from '../models/SlackNotificationCustomization';
+export * from '../models/SlackNotificationEvent';
+export * from '../models/SlackNotificationList';
+export * from '../models/SlackNotificationSetting';
+export * from '../models/SlackNotificationSubmissionType';
+export * from '../models/SlackNotificationTestMessage';
 export * from '../models/SplitPdfRequest';
 export * from '../models/StringConditionType';
 export * from '../models/Submission';
@@ -244,9 +253,12 @@ export * from '../models/TextOverflow';
 export * from '../models/TextVerticalAlignment';
 export * from '../models/Typeface';
 export * from '../models/UpdateAccountEmailActionRequest';
+export * from '../models/UpdateAccountSlackNotificationRequest';
 export * from '../models/UpdateEmailActionCustomizationRequest';
 export * from '../models/UpdateEmailActionRequest';
 export * from '../models/UpdateSignatureRequestRequest';
+export * from '../models/UpdateSlackNotificationCustomizationRequest';
+export * from '../models/UpdateSlackNotificationRequest';
 export * from '../models/UpdateTemplateDocumentRequest';
 export * from '../models/UpdateTemplateFieldsRequest';
 export * from '../models/UpdateTemplateRequest';
@@ -285,6 +297,7 @@ import { CombinedPdfState } from '../models/CombinedPdfState';
 import { CompressPdfRequest } from '../models/CompressPdfRequest';
 import { CopyTemplateRequest } from '../models/CopyTemplateRequest';
 import { CreateAccountEmailActionRequest                    } from '../models/CreateAccountEmailActionRequest';
+import { CreateAccountSlackNotificationRequest           } from '../models/CreateAccountSlackNotificationRequest';
 import { CreateCombinedPdfRequest } from '../models/CreateCombinedPdfRequest';
 import { CreateCustomFileFromUploadRequest } from '../models/CreateCustomFileFromUploadRequest';
 import { CreateEmailActionRequest                  } from '../models/CreateEmailActionRequest';
@@ -292,10 +305,11 @@ import { CreateEmailDomainRequest } from '../models/CreateEmailDomainRequest';
 import { CreateFolderRequest } from '../models/CreateFolderRequest';
 import { CreateSignatureRequestEventRequest     } from '../models/CreateSignatureRequestEventRequest';
 import { CreateSignatureRequestTokenRequest  } from '../models/CreateSignatureRequestTokenRequest';
+import { CreateSlackNotificationRequest         } from '../models/CreateSlackNotificationRequest';
 import { CreateSubmissionBatchRequest } from '../models/CreateSubmissionBatchRequest';
 import { CreateSubmissionRequest                     } from '../models/CreateSubmissionRequest';
 import { CreateTemplatePreviewRequest } from '../models/CreateTemplatePreviewRequest';
-import { CreateTemplateRequest                                                                  } from '../models/CreateTemplateRequest';
+import { CreateTemplateRequest                                                                 } from '../models/CreateTemplateRequest';
 import { CreateWebhookRequest            } from '../models/CreateWebhookRequest';
 import { CustomFile } from '../models/CustomFile';
 import { CustomFileJobSource } from '../models/CustomFileJobSource';
@@ -322,7 +336,7 @@ import { EmailDomainState } from '../models/EmailDomainState';
 import { EncryptPdfRequest } from '../models/EncryptPdfRequest';
 import { ErrorCode } from '../models/ErrorCode';
 import { ErrorDetail } from '../models/ErrorDetail';
-import { ErrorInfo                } from '../models/ErrorInfo';
+import { ErrorInfo                 } from '../models/ErrorInfo';
 import { ErrorResponse } from '../models/ErrorResponse';
 import { ExpirationInterval } from '../models/ExpirationInterval';
 import { ExtractPagesRequest } from '../models/ExtractPagesRequest';
@@ -419,10 +433,17 @@ import { SignatureRequestState } from '../models/SignatureRequestState';
 import { SignatureRequestToken        } from '../models/SignatureRequestToken';
 import { SignatureRequestTokenType } from '../models/SignatureRequestTokenType';
 import { SigningOrder } from '../models/SigningOrder';
+import { SlackNotification                      } from '../models/SlackNotification';
+import { SlackNotificationCustomization } from '../models/SlackNotificationCustomization';
+import { SlackNotificationEvent } from '../models/SlackNotificationEvent';
+import { SlackNotificationList } from '../models/SlackNotificationList';
+import { SlackNotificationSetting } from '../models/SlackNotificationSetting';
+import { SlackNotificationSubmissionType } from '../models/SlackNotificationSubmissionType';
+import { SlackNotificationTestMessage } from '../models/SlackNotificationTestMessage';
 import { SplitPdfRequest } from '../models/SplitPdfRequest';
 import { StringConditionType } from '../models/StringConditionType';
 import { Submission                           } from '../models/Submission';
-import { SubmissionAction        } from '../models/SubmissionAction';
+import { SubmissionAction          } from '../models/SubmissionAction';
 import { SubmissionActionState } from '../models/SubmissionActionState';
 import { SubmissionActionType } from '../models/SubmissionActionType';
 import { SubmissionBatch            } from '../models/SubmissionBatch';
@@ -458,7 +479,7 @@ import { SupportTicketReplyOutcome } from '../models/SupportTicketReplyOutcome';
 import { SupportTicketResolution } from '../models/SupportTicketResolution';
 import { SupportTicketStatus } from '../models/SupportTicketStatus';
 import { SupportTicketWatch } from '../models/SupportTicketWatch';
-import { Template                                                                        } from '../models/Template';
+import { Template                                                                       } from '../models/Template';
 import { TemplateActor      } from '../models/TemplateActor';
 import { TemplateActorType } from '../models/TemplateActorType';
 import { TemplateBlankPage } from '../models/TemplateBlankPage';
@@ -510,12 +531,15 @@ import { TextOverflow } from '../models/TextOverflow';
 import { TextVerticalAlignment } from '../models/TextVerticalAlignment';
 import { Typeface } from '../models/Typeface';
 import { UpdateAccountEmailActionRequest                    } from '../models/UpdateAccountEmailActionRequest';
+import { UpdateAccountSlackNotificationRequest           } from '../models/UpdateAccountSlackNotificationRequest';
 import { UpdateEmailActionCustomizationRequest                } from '../models/UpdateEmailActionCustomizationRequest';
 import { UpdateEmailActionRequest                  } from '../models/UpdateEmailActionRequest';
 import { UpdateSignatureRequestRequest          } from '../models/UpdateSignatureRequestRequest';
+import { UpdateSlackNotificationCustomizationRequest      } from '../models/UpdateSlackNotificationCustomizationRequest';
+import { UpdateSlackNotificationRequest         } from '../models/UpdateSlackNotificationRequest';
 import { UpdateTemplateDocumentRequest } from '../models/UpdateTemplateDocumentRequest';
 import { UpdateTemplateFieldsRequest } from '../models/UpdateTemplateFieldsRequest';
-import { UpdateTemplateRequest                                                           } from '../models/UpdateTemplateRequest';
+import { UpdateTemplateRequest                                                          } from '../models/UpdateTemplateRequest';
 import { UpdateWebhookRequest            } from '../models/UpdateWebhookRequest';
 import { UploadJobSource } from '../models/UploadJobSource';
 import { UploadMethod } from '../models/UploadMethod';
@@ -597,6 +621,9 @@ let enumsMap: Set<string> = new Set<string>([
     "SignatureRequestState",
     "SignatureRequestTokenType",
     "SigningOrder",
+    "SlackNotificationEvent",
+    "SlackNotificationSetting",
+    "SlackNotificationSubmissionType",
     "StringConditionType",
     "SubmissionActionState",
     "SubmissionActionType",
@@ -655,6 +682,7 @@ let typeMap: {[index: string]: any} = {
     "CompressPdfRequest": CompressPdfRequest,
     "CopyTemplateRequest": CopyTemplateRequest,
     "CreateAccountEmailActionRequest": CreateAccountEmailActionRequest,
+    "CreateAccountSlackNotificationRequest": CreateAccountSlackNotificationRequest,
     "CreateCombinedPdfRequest": CreateCombinedPdfRequest,
     "CreateCustomFileFromUploadRequest": CreateCustomFileFromUploadRequest,
     "CreateEmailActionRequest": CreateEmailActionRequest,
@@ -662,6 +690,7 @@ let typeMap: {[index: string]: any} = {
     "CreateFolderRequest": CreateFolderRequest,
     "CreateSignatureRequestEventRequest": CreateSignatureRequestEventRequest,
     "CreateSignatureRequestTokenRequest": CreateSignatureRequestTokenRequest,
+    "CreateSlackNotificationRequest": CreateSlackNotificationRequest,
     "CreateSubmissionBatchRequest": CreateSubmissionBatchRequest,
     "CreateSubmissionRequest": CreateSubmissionRequest,
     "CreateTemplatePreviewRequest": CreateTemplatePreviewRequest,
@@ -741,6 +770,10 @@ let typeMap: {[index: string]: any} = {
     "SignatureRequestInput": SignatureRequestInput,
     "SignatureRequestReminders": SignatureRequestReminders,
     "SignatureRequestToken": SignatureRequestToken,
+    "SlackNotification": SlackNotification,
+    "SlackNotificationCustomization": SlackNotificationCustomization,
+    "SlackNotificationList": SlackNotificationList,
+    "SlackNotificationTestMessage": SlackNotificationTestMessage,
     "SplitPdfRequest": SplitPdfRequest,
     "Submission": Submission,
     "SubmissionAction": SubmissionAction,
@@ -796,9 +829,12 @@ let typeMap: {[index: string]: any} = {
     "TemplateSummaryList": TemplateSummaryList,
     "TemplateVersion": TemplateVersion,
     "UpdateAccountEmailActionRequest": UpdateAccountEmailActionRequest,
+    "UpdateAccountSlackNotificationRequest": UpdateAccountSlackNotificationRequest,
     "UpdateEmailActionCustomizationRequest": UpdateEmailActionCustomizationRequest,
     "UpdateEmailActionRequest": UpdateEmailActionRequest,
     "UpdateSignatureRequestRequest": UpdateSignatureRequestRequest,
+    "UpdateSlackNotificationCustomizationRequest": UpdateSlackNotificationCustomizationRequest,
+    "UpdateSlackNotificationRequest": UpdateSlackNotificationRequest,
     "UpdateTemplateDocumentRequest": UpdateTemplateDocumentRequest,
     "UpdateTemplateFieldsRequest": UpdateTemplateFieldsRequest,
     "UpdateTemplateRequest": UpdateTemplateRequest,

@@ -32,7 +32,7 @@ export const Typeface = {
     Questrial: 'Questrial',
     TimesNewRoman: 'Times New Roman',
     DancingScript: 'Dancing Script',
-    LovtonyScript: 'Lovtony Script'
+    MrsSaintDelafield: 'Mrs Saint Delafield'
 } as const;
 /**
 * One of the values in the Typeface object. A response property can also have a value added to the API after this

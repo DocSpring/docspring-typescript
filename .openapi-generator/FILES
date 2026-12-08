@@ -33,6 +33,7 @@ models/CombinedPdfState.ts
 models/CompressPdfRequest.ts
 models/CopyTemplateRequest.ts
 models/CreateAccountEmailActionRequest.ts
+models/CreateAccountSlackNotificationRequest.ts
 models/CreateCombinedPdfRequest.ts
 models/CreateCustomFileFromUploadRequest.ts
 models/CreateEmailActionRequest.ts
@@ -40,6 +41,7 @@ models/CreateEmailDomainRequest.ts
 models/CreateFolderRequest.ts
 models/CreateSignatureRequestEventRequest.ts
 models/CreateSignatureRequestTokenRequest.ts
+models/CreateSlackNotificationRequest.ts
 models/CreateSubmissionBatchRequest.ts
 models/CreateSubmissionRequest.ts
 models/CreateTemplatePreviewRequest.ts
@@ -168,6 +170,13 @@ models/SignatureRequestState.ts
 models/SignatureRequestToken.ts
 models/SignatureRequestTokenType.ts
 models/SigningOrder.ts
+models/SlackNotification.ts
+models/SlackNotificationCustomization.ts
+models/SlackNotificationEvent.ts
+models/SlackNotificationList.ts
+models/SlackNotificationSetting.ts
+models/SlackNotificationSubmissionType.ts
+models/SlackNotificationTestMessage.ts
 models/SplitPdfRequest.ts
 models/StringConditionType.ts
 models/Submission.ts
@@ -259,9 +268,12 @@ models/TextOverflow.ts
 models/TextVerticalAlignment.ts
 models/Typeface.ts
 models/UpdateAccountEmailActionRequest.ts
+models/UpdateAccountSlackNotificationRequest.ts
 models/UpdateEmailActionCustomizationRequest.ts
 models/UpdateEmailActionRequest.ts
 models/UpdateSignatureRequestRequest.ts
+models/UpdateSlackNotificationCustomizationRequest.ts
+models/UpdateSlackNotificationRequest.ts
 models/UpdateTemplateDocumentRequest.ts
 models/UpdateTemplateFieldsRequest.ts
 models/UpdateTemplateRequest.ts

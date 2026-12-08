@@ -184,10 +184,6 @@ export class CreateTemplateRequest {
     */
     'form_sections_in_order'?: boolean;
     /**
-    * A Slack incoming webhook URL that is notified about the template's submissions. It's never returned; `has_slack_webhook_url` says if it's set.
-    */
-    'slack_webhook_url'?: string | null;
-    /**
     * The default style of the template's fields. Setting it replaces the whole object.
     */
     'defaults'?: TemplateDefaultsInput;
@@ -523,12 +519,6 @@ export class CreateTemplateRequest {
             "name": "form_sections_in_order",
             "baseName": "form_sections_in_order",
             "type": "boolean",
-            "format": ""
-        },
-        {
-            "name": "slack_webhook_url",
-            "baseName": "slack_webhook_url",
-            "type": "string",
             "format": ""
         },
         {
